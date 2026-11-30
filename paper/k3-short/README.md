@@ -5,10 +5,11 @@ proves the same theorem with the same algorithm. Three things changed:
 
 - It uses the standard vocabulary of the EFX literature in place of the paper's own: partial allocation, **pool**,
   **envy graph**, **sources** (unenvied agents), and rotating bundles along cycles.
-- It removes notions that the standard ones make unnecessary. Blockers and the finishing test merge into champion
-  edges; chains become augmenting paths in the envy graph.
-- It drops the appendices: the worked example, the size of rings, the limits of the shape, the related-work table and
-  the verification details. The longer version keeps all of them, and §7 summarizes them in a few sentences.
+- It removes notions that the standard ones make unnecessary. Blockers and the finishing test merge into pair edges,
+  and chains become augmenting paths in the envy graph.
+- It drops the appendices (the worked example, the size of rings, the limits of the shape, the related-work table and
+  the verification details) and the claim that at most one bundle has more than two goods, which the proof still uses
+  internally. The longer version keeps all of them.
 
 The case of four goods per agent appears only as an open problem.
 
@@ -22,13 +23,13 @@ The case of four goods per agent appears only as an open problem.
 | `i` wants `g` (Lean: needs) | `i` prefers `g` |
 | want arrow (Lean: need arc, reversed) | envy edge (envy graph of Lipton et al.) |
 | free agent | source (unenvied agent outside `U`) |
-| blocker of `o`, leftover good `h_x` (Lean: exposed, protecting good) | tail and label of a champion edge into `o` (under (NC)) |
-| pair arrow (Lean: exposure arc, reversed) | champion edge |
+| blocker of `o`, leftover good `h_x` (Lean: exposed, protecting good) | tail and label of a pair edge into `o` (under (NC)) |
+| pair arrow (Lean: exposure arc, reversed) | pair edge |
 | `o` can finish; Lemma "finishing test" (Lean: valid absorber) | `o` can absorb the pool: #H_o ≤ #S − 1 |
 | ring (Lean: need cycle, exchange cycle) | exchange cycle; rotating it |
 | chain (Lean: pair chain) | augmenting path |
 | Improvement Lemma | Theorem 3 (improvement) |
-| Theorem soundness + Lemma finishing test | Theorem 1 (completion) |
+| Theorem soundness + Lemma finishing test | Theorem 2 (completion) |
 | Draft and Exchange (DE) | the algorithm of §6 (same loop: path, absorb, cycle) |
 
 ## Checks

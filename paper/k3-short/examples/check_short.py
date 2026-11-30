@@ -4,7 +4,8 @@ from that text, with every invariant the text claims asserted along the way:
   - validity after the draft and after every exchange (Lemmas 2, 4, 5);
   - the potential rises with every exchange, and at most 4n exchanges happen;
   - Theorem 3: when no source can absorb (under (NC), U != N), the cycle exists and is an exchange cycle;
-  - the output is EFX0 by the raw definition (exact integer arithmetic) and has at most one bundle of > 2 goods.
+  - the output is EFX0 by the raw definition (exact integer arithmetic); it also has at most one bundle of more
+    than two goods, a fact the proof of Theorem 2 uses.
 It checks the small example of Section 6 and runs random instances with at most three relevant goods per agent,
 including ties, unbalanced agents and goods nobody values.  Exit status 0 iff every check passes.
     python3 paper/k3-short/examples/check_short.py [RUNS]"""
@@ -66,7 +67,7 @@ def solve(n, m, v):
         held_alone = {next(iter(Y[i])) for i in A if len(Y[i]) == 1}
         return all(g in held_alone for i in A for g in (a[i], b[i], c[i]) if prefers(i, g))
     def sources(): return [i for i in A if i not in U() and not edges_into(i)]
-    def champion_into(o):  # list of (x, label) of champion edges x -> o
+    def pair_edges_into(o):  # list of (x, label) of pair edges x -> o
         if len(Y[o]) != 1: return []
         (y,) = Y[o]; P = pool(); out = []
         for x in A:
@@ -109,7 +110,7 @@ def solve(n, m, v):
             if U() == set(A):
                 o, H = A[0], set()
                 break
-            H = {o: {h for _, h in champion_into(o)} for o in S}
+            H = {o: {h for _, h in pair_edges_into(o)} for o in S}
             o = next((o for o in S if len(H[o]) <= len(S) - 1), None)
             if o is not None:
                 H = H[o]; break
@@ -117,7 +118,7 @@ def solve(n, m, v):
             for o_ in S: assert len(Y[o_]) == 1 and len(H[o_]) >= len(S), 'Theorem 3 premise'
             chosen, used = {}, set()
             for o_ in S:
-                x, h = next((x, h) for x, h in champion_into(o_) if h not in used)
+                x, h = next((x, h) for x, h in pair_edges_into(o_) if h not in used)
                 chosen[o_] = (x, h); used.add(h)
             def pred(j): return chosen[j][0] if j in chosen else edges_into(j)[0]
             seq = [next(i for i in A if i not in U())]
@@ -128,7 +129,7 @@ def solve(n, m, v):
             goods = [next(iter(Y[w])) for w in cyc]
             for t in range(k):
                 w, w1 = cyc[t], cyc[(t + 1) % k]
-                if w1 in chosen and chosen[w1][0] == w:      # champion edge
+                if w1 in chosen and chosen[w1][0] == w:      # pair edge
                     Y[w] = frozenset([goods[(t + 1) % k], chosen[w1][1]])
                     assert Y[w] == frozenset([b[w], c[w]])
                 else:
@@ -138,7 +139,7 @@ def solve(n, m, v):
         assert valid(), 'validity after an exchange'
         assert Phi() > before, 'potential rises'
         assert exchanges <= 4 * len(A), 'at most 4n exchanges'
-    # completion (Theorem 1)
+    # completion (Theorem 2)
     S = sources(); P = pool()
     others = [s for s in S if s != o]
     for g, s in zip(sorted(H), others): X[g] = s
@@ -169,16 +170,16 @@ def main():
         assert len(sizes) < 2 or sizes[1] <= 2, ('shape', v, X)
         worst = max(worst, ex)
     print('example of Section 6: output as stated in the paper, after one exchange')
-    print('random instances:', runs, 'all EFX0 with at most one bundle of more than two goods; most exchanges in a run:', worst)
+    print('random instances:', runs, 'all EFX0; most exchanges in a run:', worst)
     # the six-agent instance of the earlier version (paper/k3-simple, Appendix B): every improving exchange cycle
-    # there has two champion edges; agents x1, x1', x2, x2', o1, o2 = 0..5, goods g0..g9, values 4, 3, 2
+    # there has two pair edges; agents x1, x1', x2, x2', o1, o2 = 0..5, goods g0..g9, values 4, 3, 2
     ranks = [(0, 4, 6), (1, 4, 7), (2, 5, 8), (3, 5, 9), (2, 3, 4), (0, 1, 5)]
     v = [[0] * 10 for _ in range(6)]
     for i, (A_, B_, C_) in enumerate(ranks): v[i][A_], v[i][B_], v[i][C_] = 4, 3, 2
     X, ex = solve(6, 10, v)
     want = {0: {4, 6}, 1: {1, 7, 9}, 2: {5, 8}, 3: {3}, 4: {2}, 5: {0}}
     assert all({g for g in range(10) if X[g] == i} == want[i] for i in want) and ex == 1, ('six-agent example', X, ex)
-    print('six-agent example: one exchange cycle with two champion edges, then the output of the earlier version')
+    print('six-agent example: one exchange cycle with two pair edges, then the output of the earlier version')
     # core instances: every agent values exactly three goods and is strictly balanced, with heavy contention
     worst2 = 0; cnt = collections.Counter()
     for t in range(runs):
@@ -194,7 +195,7 @@ def main():
         sizes = sorted((sum(1 for g in range(m) if X[g] == i) for i in range(n)), reverse=True)
         assert sizes[1] <= 2, ('shape', v, X)
         worst2 = max(worst2, ex); cnt[ex] += 1
-    print('core instances:', runs, 'all EFX0 with at most one bundle of more than two goods; exchanges per run:',
+    print('core instances:', runs, 'all EFX0; exchanges per run:',
           dict(sorted(cnt.items())))
 
 
