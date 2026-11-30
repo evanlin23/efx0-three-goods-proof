@@ -126,8 +126,9 @@ an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ i
 agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
 \end{definition}
 
-This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks, and validity resembles the
-unenvied pool of~\cite{ChaudhuryKMS21}. A source holds nothing or a single good that nobody prefers. In a valid
+This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Chaudhury et
+al.~\cite{ChaudhuryKMS21} show that some EFX allocation of all but fewer than $n$ goods leaves a set of unallocated
+goods that nobody envies, and validity plays the same role for our pool. A source holds nothing or a single good that nobody prefers. In a valid
 allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
 
 \begin{lemma}[draft]\label{lem:draft}
@@ -215,7 +216,8 @@ Lemma~\ref{lem:stay} gives validity. \qed
 \begin{lemma}[augmenting path]\label{lem:chain}
 Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
 edge, let $j_{t+1}$ be the first agent with an edge $j_{t+1}\to j_t$. If an agent repeats, the agents from its first
-occurrence on form a cycle of envy edges, which is an exchange cycle, and Lemma~\ref{lem:ring} applies. Otherwise the walk stops at a source
+occurrence on form a cycle of envy edges. It has no pair edges, so it is an exchange cycle, and Lemma~\ref{lem:ring}
+applies. Otherwise the walk stops at a source
 $j_k$ ($k\ge0$). Then let $x$ take $\{b_x,c_x\}$ and each $j_t$, $1\le t\le k$, take the good of $j_{t-1}$, with the
 old good of $j_k$, if any, returned to the pool. This gives a valid partial allocation in which $x,j_1,\dots,j_k$ have
 higher ranks and every other agent has the same rank.
@@ -263,8 +265,8 @@ $\Phi\le4n$, there are at most $4n$ exchanges. By Theorem~\ref{thm:improve}, ste
 ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
 
 For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
-$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, the peeling test for
-one agent takes constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
+$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, an agent's favorite
+remaining good and its peeling test take constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
 prefers at most three goods, so the envy graph has at most $3n$ edges. Under (NC), $x$ gives a pair edge into $o$
 exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
 edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
