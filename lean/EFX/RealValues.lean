@@ -1,7 +1,7 @@
 import EFX.Bridge
 
 /-!
-# L12: values in an ordered type
+# Real values: values in an ordered type
 
 The model (`EFX.Model`) has natural-number values. This file mirrors it for any type of values `V` with `0`, `+`
 and `≤` satisfying the axioms of `OrderedValue` below: `+` associative and commutative with identity `0`, `≤` a
@@ -13,19 +13,19 @@ cancellative commutative monoid; the instances for `Nat` and `Int` are below.
 The V-valued model (`OInst`, `OInst.bundleVal`, `OInst.EFX0`, `OInst.numRelevant`) mirrors
 `EFX.Model` word for word, with `Nat` replaced by `V` and relevance `0 < v i g` by `¬ v i g ≤ 0`.
 
-**L12** (`EFX.l12`, proofs/real_values.md). If every agent has at most three relevant goods, there
+**Natural-number values** (`EFX.nat_values_exist`). If every agent has at most three relevant goods, there
 are natural-number values `w` with the same relevant goods and the same answer to every comparison
 between two subset sums (`Agree`). Proof: for an agent with relevant goods of values `x₁, x₂, x₃`,
 every comparison of two subset sums is, after cancelling the common goods, a comparison between
 disjoint subsets (`tri_cancel`), hence decided by twelve basic comparisons (`Pat`, `Realizes`,
 `tri_le_iff`). Those twelve answers satisfy the constraints `Pat.ok` (totality, transitivity,
 positivity), and every pattern satisfying them is realized by one of 31 natural-number triples, the
-permutations of the representatives of proofs/real_values.md (`table`, checked by `decide +kernel`). Agents
+permutations of 31 representative triples (`table`, checked by `decide +kernel`). Agents
 with one or two relevant goods use the same table with a phantom slot that no subset contains.
 
 **Consequences.** EFX₀ and the relevant-goods count transfer along `Agree` (`efx0_iff_of_agree`,
 `numRelevant_eq_of_agree`), so a theorem about natural-number values applies to `w` and gives the same
-conclusion for `v` (`EFX/K3DEReal.lean` does this for Draft and Exchange). At `V = Nat` the mirrored model is
+conclusion for `v` (`EFX/Real.lean` does this for the algorithm). At `V = Nat` the mirrored model is
 `EFX.Model` (`efx0_nat_iff`, `numRelevant_nat`).
 -/
 
@@ -353,7 +353,7 @@ end OrderedValue
 
 namespace Pat
 
-/-- The 31 permutations of the representatives of proofs/real_values.md: (4,3,2), (3,2,1), (5,2,1),
+/-- The 31 permutations of 31 representative triples: (4,3,2), (3,2,1), (5,2,1),
 (2,2,1), (3,2,2), (2,1,1), (3,1,1), (1,1,1). -/
 def reps : List (Nat × Nat × Nat) :=
   [(4, 3, 2), (4, 2, 3), (3, 4, 2), (3, 2, 4), (2, 4, 3), (2, 3, 4), (3, 2, 1), (3, 1, 2),
@@ -495,7 +495,7 @@ theorem agree_of_slots {k : Nat} (f : Fin k → V) (w : Fin k → Nat) (L : List
   exact hA _ _ _ _ _ _
 
 open Classical in
-/-- **L12 for one agent.** Values with at most three relevant goods have natural-number values that
+/-- **Natural-number values for one agent.** Values with at most three relevant goods have natural-number values that
 agree with them on every subset comparison. -/
 theorem exists_agree {k : Nat} (f : Fin k → V) (hf : ∀ g, 0 ≤ f g)
     (h3 : finSum k (fun g => if ¬ f g ≤ 0 then 1 else 0) ≤ 3) : ∃ w : Fin k → Nat, Agree f w := by
@@ -591,10 +591,10 @@ theorem numRelevant_eq_of_agree {V : Type} [OrderedValue V] (I : OInst V)
 
 /-! ## Main theorems -/
 
-/-- **L12.** If every agent has at most three relevant goods (and nonnegative values), there are
+/-- **Natural-number values.** If every agent has at most three relevant goods (and nonnegative values), there are
 natural-number values `w` with the same relevant goods that agree with `v` on every comparison
 between two subset sums. -/
-theorem l12 {V : Type} [OrderedValue V] (I : OInst V) (hv : ∀ i g, 0 ≤ I.v i g)
+theorem nat_values_exist {V : Type} [OrderedValue V] (I : OInst V) (hv : ∀ i g, 0 ≤ I.v i g)
     (h : ∀ i, I.numRelevant i ≤ 3) :
     ∃ w : Fin I.n → Fin I.m → Nat, (∀ i g, 0 < w i g ↔ ¬ I.v i g ≤ 0) ∧ ∀ i, Agree (I.v i) (w i) := by
   have hex := fun i => exists_agree (I.v i) (hv i) (h i)
@@ -627,4 +627,4 @@ end EFX
 #print axioms EFX.OrderedValue.exists_agree
 #print axioms EFX.efx0_iff_of_agree
 #print axioms EFX.numRelevant_eq_of_agree
-#print axioms EFX.l12
+#print axioms EFX.nat_values_exist

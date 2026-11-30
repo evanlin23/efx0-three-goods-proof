@@ -4,11 +4,11 @@
 `Timed α` is a value of type `α` together with a natural number, the number of elementary operations spent to
 compute it. Programs are written in `Timed`'s monad; `tick k` spends `k` operations; `bind` adds the costs. So a
 program's `cost` is the sum of the ticks along the path its evaluation takes, and its `val` is what it computes.
-A program's `cost` therefore counts exactly what its ticks count; the module doc of `EFX.K3DECost` lists what
+A program's `cost` therefore counts exactly what its ticks count; the module doc of `EFX.CostCore` lists what
 one unit stands for.
 
-This file defines the monad and the list operations used by the counted programs (`EFX.K3Algo`,
-`EFX/K3DECost*.lean`), each with:
+This file defines the monad and the list operations used by the counted programs (`EFX/CostCore.lean`,
+`EFX/CostRun.lean`), each with:
 - a *value lemma*: its `val` is the corresponding function of Lean's core library (`List.map`, `List.filter`,
   `List.find?`, `List.findSome?`, `List.erase`, `++`, `length`, sums), with the element function's `val` in place
   of the element function;

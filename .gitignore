@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 lean/.lake/
 lean/build.log
+archive/lean-k3-simple/.lake/
+archive/lean-k3-simple/build.log
 paper/k3-simple/*.aux
 paper/k3-simple/*.log
 paper/k3-simple/*.out

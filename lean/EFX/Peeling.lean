@@ -1,30 +1,22 @@
 import EFX.Lists
 
 /-!
-# Peeling (LEDGER L2): rule R1, and peeling a bundle
+# Section 2: the peeling lemma
 
-**Rule R1** (`EFX.peel`). Remove agent `i` together with one good `p`. If the remaining agents have an EFX₀
-allocation of the remaining goods, and `i` values `p` at least as much as all remaining goods together
-(`v i p ≥ v i (M \ {p})`: at most one other relevant good remains, or `i` is top-heavy), then giving `p` to `i`
-keeps the allocation EFX₀.
+The proof of **Lemma 1 (peeling)** of `paper/k3-short/main.tex`, over the list layer of `EFX/Lists.lean`.
+`EFX.peeling` (`EFX/CoreCase.lean`) states the lemma in the paper's form; its two cases are proved here.
 
-Proof: every other bundle is part of `M \ {p}`, so `i` envies nobody; `i`'s bundle is the single
-good `p`, which nobody can envy in the EFX₀ sense; bundles among the others are unchanged.
-
-**Peeling a bundle** (`EFX.peelBundle`). Remove agent `i` together with a bundle `P` of goods. If the remaining
-agents have an EFX₀ allocation of the remaining goods, then giving `P` to `i` keeps the allocation EFX₀, provided
-
-- `i` values `P` at least as much as all remaining goods together, so `i` envies nobody; and
-- every other agent values `P` minus any one of its goods at `0` (`P` is a single good, or worthless
-  to everyone else), so nobody strongly envies `P`.
-
-This is the proof of L2 in `proofs/lemmas.md`. Its instances: rule R1 when nothing relevant to `i` remains
-(`EFX.peelEmpty`: `P = ∅`), and rule R1 itself (`EFX.peel`, proved directly above it: `P` is `i`'s favorite
-remaining good). The bundle is given by a test `q : G → Bool`: `P` is `goods.filter q`, and the remaining goods
-are `goods.filter (fun g => !q g)`.
-
-**When R1 applies to nobody** (`EFX.not_R1`): an agent to which R1 does not apply has at least three relevant
-goods, each worth less than half of all remaining goods together.
+- `EFX.peel` (`P = {p}`): remove agent `i` together with one good `p`. If the remaining agents have an EFX₀
+  allocation of the remaining goods, and `i` values `p` at least as much as all remaining goods together
+  (`v i p ≥ v i (M ∖ {p})`), then giving `p` to `i` keeps the allocation EFX₀. Every other bundle is part of
+  `M ∖ {p}`, so `i` envies nobody; `i`'s bundle is the single good `p`, which nobody can envy in the EFX₀ sense;
+  bundles among the others are unchanged.
+- `EFX.peelEmpty` (`P = ∅`): if `i` values no remaining good, `i` can leave with nothing.
+- `EFX.peelBundle`: the general form. Agent `i` takes a bundle `P` that it values at least as much as all remaining
+  goods together, and that every other agent values at `0` after removing any one of its goods. The bundle is given
+  by a test `q : G → Bool`: `P` is `goods.filter q`, and the remaining goods are `goods.filter (fun g => !q g)`.
+- `EFX.not_peelable`: an agent that cannot be peeled with its favorite good has at least three relevant goods, each
+  worth less than half of all remaining goods together.
 -/
 
 set_option autoImplicit false
@@ -33,7 +25,7 @@ namespace EFX
 
 variable {A G : Type} [DecidableEq A] [DecidableEq G]
 
-/-! ## Rule R1 -/
+/-! ## Peeling one good -/
 
 /-- Give good `p` to agent `i`, and every other good to whoever `X'` gives it to. -/
 def extend (i : A) (p : G) (X' : G → A) : G → A := fun g => if g = p then i else X' g
@@ -85,7 +77,7 @@ theorem eq_of_mem_bundle_extend_self {i : A} {rest : List A} {p : G} {X' : G →
     rw [← h1, hXg] at this
     exact absurd this hi
 
-/-- **Peeling rule R1.** -/
+/-- **Lemma 1 with `P = {p}`.** -/
 theorem peel (v : A → G → Nat) {i : A} {rest : List A} {goods : List G} {p : G} {X' : G → A}
     (hi : i ∉ rest) (hp : p ∈ goods) (hnd : goods.Nodup)
     (hX' : IsAllocation rest (goods.erase p) X') (hE : EFX0L v rest (goods.erase p) X')
@@ -184,7 +176,7 @@ theorem bundle_extendBy_self {i : A} {rest : List A} {q : G → Bool} {X' : G �
     have hne : X' g ≠ i := fun h => hi (h ▸ hmem)
     simp [hq, hne]
 
-/-- **Peeling a bundle** (the proof of L2). Agent `i` takes `P = goods.filter q`; the agents `rest`
+/-- **Peeling a bundle.** Agent `i` takes `P = goods.filter q`; the agents `rest`
 have an EFX₀ allocation `X'` of the remaining goods. If `i` values `P` at least as much as all
 remaining goods together, and every other agent values `P` minus any one of its goods at `0`, then
 the combined allocation is an EFX₀ allocation of `goods` to `i :: rest`. -/
@@ -227,7 +219,7 @@ theorem peelBundle (v : A → G → Nat) {i : A} {rest : List A} {goods : List G
       rw [bundle_extendBy_of_ne hai, bundle_extendBy_of_ne hbi] at *
       exact hE a ha' b hb' hab g hg
 
-/-- **Peeling rule R1 with `P = ∅`.** If no remaining good is relevant to agent `i`, then `i` can
+/-- **Lemma 1 with `P = ∅`.** If no remaining good is relevant to agent `i`, then `i` can
 leave with nothing: an EFX₀ allocation `X'` of all remaining goods to the other agents is still
 EFX₀ with `i` added. -/
 theorem peelEmpty (v : A → G → Nat) {i : A} {rest : List A} {goods : List G} {X' : G → A}
@@ -247,7 +239,7 @@ theorem peelEmpty (v : A → G → Nat) {i : A} {rest : List A} {goods : List G}
 
 end EFX
 
-/-! ## When rule R1 applies to nobody -/
+/-! ## When nobody can be peeled -/
 
 namespace EFX
 
@@ -258,9 +250,9 @@ variable (v : A → G → Nat)
 
 
 omit [DecidableEq A] in
-/-- If R1 does not apply to `i` (no remaining good is worth at least all the others), then `i` has at
+/-- If `i` cannot be peeled with any good (no remaining good is worth at least all the others), then `i` has at
 least three relevant goods and each good is worth less than half of all goods together. -/
-theorem not_R1 {i : A} {goods : List G} (hne : goods ≠ [])
+theorem not_peelable {i : A} {goods : List G} (hne : goods ≠ [])
     (h : ¬ ∃ p ∈ goods, value v i (goods.erase p) ≤ v i p) :
     3 ≤ (relevant v i goods).length ∧ ∀ g ∈ goods, 2 * v i g < value v i goods := by
   have hlt : ∀ g ∈ goods, 2 * v i g < value v i goods := by

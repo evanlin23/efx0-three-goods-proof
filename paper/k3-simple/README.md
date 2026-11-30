@@ -1,5 +1,8 @@
 # Paper: EFX₀ with at most three relevant goods per agent
 
+> **Note (30 November 2026).** This version's Lean formalization now lives in `archive/lean-k3-simple/`; the paths
+> `lean/EFX/…` below refer to that folder. `lean/` now holds a fresh formalization of the short paper `../k3-short/`.
+
 Every instance with nonnegative additive valuations in which each agent positively values at most three goods has a
 complete EFX₀ allocation, in which all bundles but at most one have at most two goods, and algorithm Draft and
 Exchange (DE) computes one in O(n(n + m)) steps of a unit-cost random-access machine, with at most 4n trades. After

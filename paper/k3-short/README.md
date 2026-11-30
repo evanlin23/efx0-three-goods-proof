@@ -15,7 +15,7 @@ The case of four goods per agent appears only as an open problem.
 
 ## Old name → new name
 
-| `k3-simple` (and the Lean files) | `k3-short` |
+| `k3-simple` (and its archived Lean files) | `k3-short` (and `lean/`) |
 |---|---|
 | state | partial allocation |
 | leftover goods `J` (Lean: junk) | pool `P` |
@@ -47,6 +47,8 @@ The case of four goods per agent appears only as an open problem.
   - 20,000 core instances with heavy contention.
 
   Output: `examples/check_output.txt`. Exit status 0 iff all checks pass.
-- The Lean formalization (`lean/`) is unchanged. The table above gives its names next to the ones the paper uses; §7 of the paper points here.
+- The Lean formalization `lean/` was rewritten from scratch to follow this paper section by section, with this
+  paper's names; `lean/README.md` maps every result to its theorem. The Lean names in the table above are those of
+  the archived formalization of `k3-simple` (`archive/lean-k3-simple/`).
 
 Build: `pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live with `texlive-latex-extra`).

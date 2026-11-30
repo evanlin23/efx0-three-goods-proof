@@ -12,9 +12,10 @@ every good h ∈ X_j, including goods that i values at 0.
 
 | Path | What |
 |---|---|
-| `paper/k3-simple/main.pdf` | **The paper** (about 10 pages of body, with appendices). |
-| `paper/k3-simple/` | LaTeX sources, bibliography, and `examples/check_examples.py`, which recomputes every example and number of the paper. |
-| `lean/` | The Lean 4 formalization: the algorithm, its correctness, the bound on trades, the running time, real values, and the results of the appendices. |
+| `paper/k3-short/` | **The short paper** (about 9 pages): the same theorem and algorithm in the standard vocabulary of the EFX literature, with `examples/check_short.py`, which implements the algorithm as stated there and tests it. |
+| `paper/k3-simple/main.pdf` | The longer version (about 10 pages of body, with appendices). `paper/k3-simple/` has its sources and `examples/check_examples.py`, which recomputes every example and number of that version. |
+| `lean/` | The Lean 4 formalization of the short paper, section by section and with its names (`lean/README.md` maps every result to its theorem). |
+| `archive/lean-k3-simple/` | The Lean 4 formalization of the longer version: its algorithm, its appendices, its running time and real values (still checked by CI). |
 | `k3/simplify/po/` | The proof notes (`hall/NOTES.md`, `potential/NOTES.md` for a second, independent proof), their test programs, and the reviews (`referee/`). |
 | `proofs/novelty.md` | The literature search behind the paper's novelty claim (25 September 2026), with `proofs/citations.md` and `results/lit_search_log.md`. |
 
@@ -27,7 +28,8 @@ every good h ∈ X_j, including goods that i values at 0.
    This builds the library, refuses `sorry`, debug options, metaprogramming and dependencies, requires a
    warning-free build, checks that every declaration uses only Lean's three standard axioms, and replays the whole
    library in a fresh kernel. It ends with `CHECK PASSED: … audited statements, … theorems, standard axioms only`.
-   The main theorem is `EFX.DE.de_correct` (`lean/EFX/K3DEReal.lean`).
+   The main theorem is `EFX.main` (`lean/EFX/Algorithm.lean`). The archived formalization of the longer version
+   is checked the same way: `cd archive/lean-k3-simple && ./check.sh` (main theorem `EFX.DE.de_correct`).
 
 2. **Tests** (Python 3, no packages needed):
 
@@ -43,22 +45,21 @@ every good h ∈ X_j, including goods that i values at 0.
 ## What you have to trust
 
 To believe the theorem, read the definitions in `lean/EFX/Model.lean` (about 50 lines: an instance, an allocation
-as an owner map, EFX₀, the number of relevant goods) and the statement of `EFX.DE.de_correct`:
+as an owner map, EFX₀, the number of relevant goods) and the statement of `EFX.main`:
 
-    theorem de_correct (I : Inst) (hn : 0 < I.n) (h : ∀ i, numRelevant I i ≤ 3) :
-        I.EFX0 (deSpec I hn) ∧
-          (∃ o, ∀ j, j ≠ o → finSum I.m (fun g => if deSpec I hn g = j then 1 else 0) ≤ 2) ∧
-          dePeels I ≤ I.n ∧ deMoves I hn ≤ 4 * I.n
+    theorem main (I : Inst) (hn : 0 < I.n) (h : ∀ i, numRelevant I i ≤ 3) : I.EFX0 (algorithm I hn)
 
 Everything else is checked by Lean's kernel. `lean/README.md` lists the other theorems and how they correspond to the
-paper.
+short paper.
 
 ## Status of the review
 
-- **Machine-checked** in Lean: every result of the paper's Sections 2–6 and appendices, the worked examples, the
-  running time (a counted program equal to DE, at most 750 (n + 1)(n + m + 1) steps) and real values (through
-  natural-number values that answer the same comparisons). Table 2 of the paper (Appendix F) maps every result to
-  its Lean theorem. Not formalized: that a counted unit matches a machine step (checked by reading the counted
+- **Machine-checked** in Lean (`lean/`): every numbered result of the short paper, its example, the bound of 4n
+  exchanges, and real values (through natural-number values that answer the same comparisons). The running time of a
+  counted implementation of the short paper's algorithm is being redone in the new formalization. The archived
+  formalization checks every result of the longer version's Sections 2–6 and appendices, its worked examples and its
+  running time (a counted program equal to DE, at most 750 (n + 1)(n + m + 1) steps); Table 2 of that version
+  (Appendix F) maps its results to Lean theorems. Not formalized: that a counted unit matches a machine step (checked by reading the counted
   program); that the nonnegative reals satisfy the axioms of Lean's class of values (core Lean has no real numbers);
   that DE run directly on real values makes the same decisions as on their encoding; and a second, independently
   found proof (`k3/simplify/po/potential/NOTES.md`), which the paper only mentions.
@@ -80,9 +81,12 @@ paper.
 This repository was extracted from the research repository
 [evanlin23/efx0-three-goods](https://github.com/evanlin23/efx0-three-goods) at commit `31202dc` (merge of PR #93),
 which holds the full history, an earlier and longer construction for the same theorem, the claims ledger
-(`LEDGER.md`, rows K3S.*), and work on four relevant goods. Of that repository's Lean library, `lean/` keeps only the
-paper's formalization (`lean/EFX/K3DE*.lean`) and what it uses (`lean/README.md`, "Contents"). File paths are
-otherwise kept as they were there, so the paper's references to files resolve here. The proofs, code, Lean
+(`LEDGER.md`, rows K3S.*), and work on four relevant goods. Of that repository's Lean library,
+`archive/lean-k3-simple/` keeps only the longer paper's formalization (`EFX/K3DE*.lean`) and what it uses; it was
+`lean/` until 30 November 2026, so references to `lean/EFX/…` in `paper/k3-simple/`, `k3/` and `proofs/` mean that
+folder. `lean/` is a fresh formalization of the short paper that reuses the model, the list layer, the peeling lemma,
+the reduction to natural-number values and the cost monad. Other file paths are kept as they were in the research
+repository. The proofs, code, Lean
 formalization and the paper were developed with the assistance of AI coding agents (Claude Code).
 
-`lean/EFX/Model.lean` is copied from [evanlin23/mrd-efx](https://github.com/evanlin23/mrd-efx) (see `NOTICE`).
+`lean/EFX/Model.lean` (and its copy in the archive) is copied from [evanlin23/mrd-efx](https://github.com/evanlin23/mrd-efx) (see `NOTICE`).
