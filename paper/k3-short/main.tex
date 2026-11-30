@@ -42,12 +42,15 @@ $X_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every
 \emph{envies} agent $j$ if $v_i(X_j)>v_i(X_i)$. Envy cannot always be avoided, for instance with two agents and one
 good, so one asks that envy disappear once a good is removed from the envied bundle. If removing \emph{some} good is
 enough, the allocation is EF1, and complete EF1 allocations always exist~\cite{LiptonMMS04}. If removing \emph{any}
-good is enough, the allocation is EFX~\cite{Caragiannis19}. An allocation is \emph{\efxz{}} if
+good is enough, the allocation is EFX. Caragiannis et al.~\cite{Caragiannis19}, who introduced EFX, ask this only for
+goods that the envious agent values positively. Plaut and Roughgarden~\cite{PlautR20} ask it for all goods. This
+stronger version is called \efxz{}~\cite{KyropoulouSV20}, and it is the one we prove. An allocation is \emph{\efxz{}}
+if
 \[
   v_i(X_i)\ \ge\ v_i(X_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in X_j.
 \]
-Some papers require this inequality only for goods $h$ with $v_i(h)>0$, and the version for all goods is then called
-\efxz{}. The two versions agree when all values are positive.
+Many existence results, such as those of~\cite{PlautR20,ChaudhuryGM20}, are stated for \efxz{} and call it EFX. The
+two versions agree when all values are positive.
 
 Whether complete EFX allocations always exist is one of the main open problems of discrete fair
 division~\cite{AmanatidisBFV22}. They are known to exist for two agents~\cite{PlautR20}, three
