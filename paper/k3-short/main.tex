@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\efxz}{\texorpdfstring{\mbox{EFX$_0$}}{EFX0}}
@@ -78,8 +80,16 @@ If every agent positively values at most three goods, then a complete \efxz{} al
 computed in $O(n(n+m))$ time.
 \end{theorem}
 
-Section~\ref{sec:peel} reduces the problem to agents that value exactly three goods, and
-Sections~\ref{sec:states} to~\ref{sec:algo} give the algorithm.
+\paragraph{Overview.} In Section~\ref{sec:peel}, agents that are easy to satisfy leave one at a time with at most
+one good each. Every remaining agent $i$ values exactly three goods $a_i\succ_i b_i\succ_i c_i$, and $a_i$ alone is
+worth less than $b_i$ and $c_i$ together. Section~\ref{sec:states} introduces partial allocations, in which each agent
+holds nothing, one of its three goods, or its pair $\{b_i,c_i\}$, and the goods that nobody holds form a pool. The
+algorithm ends by giving the pool to agents that nobody envies, the sources of the envy graph
+(Section~\ref{sec:finish}). This is safe unless some agent $x$ holds its top good $a_x$ and would find both $b_x$ and
+$c_x$ in the bundle that receives the pool. Section~\ref{sec:improve} shows that in this case there is an augmenting
+path or a cycle in the envy graph, extended by one more kind of edge, and that shifting goods along it raises the rank
+of every agent on it. Section~\ref{sec:algo} states the algorithm and bounds the number of such steps by $4n$, and
+Section~\ref{sec:concl} describes the Lean formalization.
 
 \section{Peeling and the Core Case}\label{sec:peel}
 
@@ -164,6 +174,8 @@ the pool good $h$. Pair edges end at sources by definition. Let $H_o$ be the set
 Source $o$ \emph{can absorb} the pool if $|H_o|\le|S|-1$. Its \emph{completion} gives the goods of $H_o$ to distinct
 sources other than $o$, one each, and the rest of the pool to $o$. Everyone else keeps its holding.
 \end{definition}
+
+Figure~\ref{fig:example} shows a pair edge in the example of Section~\ref{sec:algo}.
 
 \begin{theorem}[completion]\label{thm:sound}
 Let $Y$ be valid and satisfy (NC), and let $o$ be a source that can absorb the pool. Then the completion $A$ is
@@ -273,19 +285,63 @@ edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m
 iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
 \end{proof}
 
+
 \paragraph{Example.} Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
 $g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft gives $z$, $x$, $o$ the goods $g_4$,
 $g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
 Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
 bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
-$\{g_1,g_2\}$ and $o$ the good $g_0$. Now nobody envies anybody, the sources are $z$ and $o$ with
+$\{g_1,g_2\}$ and $o$ the good $g_0$ (Figure~\ref{fig:example}). Now nobody envies anybody, the sources are $z$ and $o$ with
 $H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=stealth, ag/.style={draw, rounded corners, minimum width=15mm, minimum height=8mm, align=center,
+    font=\small}, lab/.style={font=\footnotesize, inner sep=2pt}]
+  \node[font=\small] at (1.6,2.0) {(a) after the draft};
+  \node[ag] (o) at (0,0) {$o$\\$\{g_1\}$};
+  \node[ag] (z) at (3.4,1.0) {$z$\\$\{g_4\}$};
+  \node[ag] (x) at (3.4,-1.0) {$x$\\$\{g_0\}$};
+  \draw[->, thick] (o) -- node[lab, above, sloped] {$g_4$} (z);
+  \draw[->, thick] (o.east) to[bend left=12] node[lab, above, sloped] {$g_0$} (x.north west);
+  \draw[->, thick, dashed] (x.west) to[bend left=28] node[lab, below, sloped] {$g_2$} (o.south);
+  \node[font=\small] at (1.6,-2.1) {pool $\{g_2,g_3\}$};
+  \begin{scope}[xshift=6.4cm]
+    \node[font=\small] at (1.6,2.0) {(b) after the rotation};
+    \node[ag] (o2) at (0,0) {$o$\\$\{g_0\}$};
+    \node[ag] (z2) at (3.4,1.0) {$z$\\$\{g_4\}$};
+    \node[ag] (x2) at (3.4,-1.0) {$x$\\$\{g_1,g_2\}$};
+    \node[font=\small] at (1.6,-2.1) {pool $\{g_3\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The example of Section~\ref{sec:algo}. Solid edges are envy edges, labeled with the good that the tail
+prefers. The dashed edge is a pair edge, labeled with its pool good. In (a), $o$ is the only source and
+$H_o=\{g_2\}$, so $o$ cannot absorb the pool. Rotating the exchange cycle $x\to o\to x$ gives (b), which has no
+edges. The completion of the source $z$ then gives $g_3$ to $z$.}
+\label{fig:example}
+\end{figure}
 
 \section{Verification and an Open Problem}\label{sec:concl}
 
 The results above, in an equivalent formulation, are machine-checked in core Lean~4~\cite{Repo}, including the
 algorithm, its bound of $4n$ exchanges, real values and the running time of an implementation. The Lean files use
-older names for some notions, and the repository lists how they correspond to the names used here.
+older names for some notions, listed below. Lean's arcs point the way goods move, so they are our edges reversed.
+\begin{center}\small
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+\toprule
+This paper & Lean files \\
+\midrule
+$i$ prefers $g$ & $i$ needs $g$ \\
+pool & junk \\
+rank & utility \\
+envy edge & need arc (reversed) \\
+pair edge & exposure arc (reversed) \\
+tail and label of a pair edge & exposed agent, protecting good \\
+augmenting path & pair chain \\
+source that can absorb the pool & valid absorber \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation? For
 EFX, Viswanathan and Mehta~\cite{ViswanathanM24} announce a positive answer.
