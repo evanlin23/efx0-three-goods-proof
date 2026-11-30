@@ -37,17 +37,19 @@ machines, and every other machine is worth nothing to it. We show that a fair sp
 below, always exists when each lab can use at most three machines.
 
 In general, a set $N$ of $n$ agents shares a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation
-$v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge0$. An allocation $X=(X_1,\dots,X_n)$ gives each agent $i$ a bundle
-$X_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every good is given out. Agent $i$
-\emph{envies} agent $j$ if $v_i(X_j)>v_i(X_i)$. Envy cannot always be avoided, for instance with two agents and one
-good, so one asks that envy disappear once a good is removed from the envied bundle. If removing \emph{some} good is
-enough, the allocation is EF1, and complete EF1 allocations always exist~\cite{LiptonMMS04}. If removing \emph{any}
+$v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge0$. An allocation $A=(A_1,\dots,A_n)$ gives each agent $i$ a bundle
+$A_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every good is given out. Agent $i$
+\emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$, and $A$ is \emph{envy-free} (EF) if nobody envies anybody. A complete
+EF allocation need not exist, for instance with two agents and one good, so one asks that envy disappear once a good
+is removed from the envied bundle. If removing \emph{some} good is enough, the allocation is EF1. Complete EF1
+allocations always exist, and both round robin~\cite{Caragiannis19} and envy-cycle elimination~\cite{LiptonMMS04}
+find one. If removing \emph{any}
 good is enough, the allocation is EFX. Caragiannis et al.~\cite{Caragiannis19}, who introduced EFX, ask this only for
 goods that the envious agent values positively. Plaut and Roughgarden~\cite{PlautR20} ask it for all goods. This
 stronger version is called \efxz{}~\cite{KyropoulouSV20}, and it is the one we prove. An allocation is \emph{\efxz{}}
 if
 \[
-  v_i(X_i)\ \ge\ v_i(X_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in X_j.
+  v_i(A_i)\ \ge\ v_i(A_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in A_j.
 \]
 Many existence results, such as those of~\cite{PlautR20,ChaudhuryGM20}, are stated for \efxz{} and call it EFX. The
 two versions agree when all values are positive.
@@ -93,7 +95,7 @@ Goods and agents are numbered, and ties are broken by these numbers.
 
 \begin{lemma}[peeling]\label{lem:peel}
 Let $i\in N$ and $P\subseteq M$ with $|P|\le1$ and $v_i(P)\ge v_i(M\setminus P)$. If the instance with agents
-$N\setminus\{i\}$ and goods $M\setminus P$ has an \efxz{} allocation $Z$, then $Z$ together with $X_i=P$ is \efxz{}.
+$N\setminus\{i\}$ and goods $M\setminus P$ has an \efxz{} allocation $Z$, then $Z$ together with $A_i=P$ is \efxz{}.
 \end{lemma}
 
 \begin{proof}
@@ -171,25 +173,25 @@ sources other than $o$, one each, and the rest of the pool to $o$. Everyone else
 \end{definition}
 
 \begin{theorem}[completion]\label{thm:sound}
-Let $Y$ be valid and satisfy (NC), and let $o$ be a source that can absorb the pool. Then the completion $X$ is
+Let $Y$ be valid and satisfy (NC), and let $o$ be a source that can absorb the pool. Then the completion $A$ is
 \efxz{}. If $U=N$, giving the pool to any agent is \efxz{}.
 \end{theorem}
 
 \begin{proof}
 A source other than $o$ holds at most one good and receives at most one more, a pair holder keeps its pair, and every
-other agent keeps one good. So only $X_o$ can have three or more goods. A preferred good $g$ is held alone by an
+other agent keeps one good. So only $A_o$ can have three or more goods. A preferred good $g$ is held alone by an
 agent with an incoming edge, which is not a source, so its bundle is still $\{g\}$. Hence every bundle of two or more
 goods contains no preferred good.
 
-Let $i\ne j$, $h\in X_j$ and $|X_j|\ge2$ (for $|X_j|\le1$ there is nothing to show), and put $T=X_j\cap R_i$. We
-show $v_i(X_j\setminus\{h\})\le v_i(Y_i)$, which is at most $v_i(X_i)$.
+Let $i\ne j$, $h\in A_j$ and $|A_j|\ge2$ (for $|A_j|\le1$ there is nothing to show), and put $T=A_j\cap R_i$. We
+show $v_i(A_j\setminus\{h\})\le v_i(Y_i)$, which is at most $v_i(A_i)$.
 \begin{itemize}
 \item If $i\in U$, then $T\subseteq\{a_i\}$ and $v_i(a_i)<v_i(b_i)+v_i(c_i)$.
 \item If $Y_i=\emptyset$, then $i$ prefers all of $R_i$, so $T=\emptyset$.
 \item If $Y_i=\{y\}$, then every good of $T$ ranks below $y$. If $|T|\le1$, we are done. If $|T|=2$, then $y=a_i$
-  and $T=\{b_i,c_i\}$. If $X_j=T$, removing $h$ leaves one good, worth at most $v_i(a_i)$. Otherwise $|X_j|\ge3$, so
+  and $T=\{b_i,c_i\}$. If $A_j=T$, removing $h$ leaves one good, worth at most $v_i(a_i)$. Otherwise $|A_j|\ge3$, so
   $j=o$ and $b_i,c_i\in Y_o\cup P$. By (NC) one of them is $o$'s good and the other is a pool good $h'$, so $i\to o$
-  is a pair edge with label $h'\in H_o$. But the goods of $H_o$ are not in $X_o$, a contradiction.
+  is a pair edge with label $h'\in H_o$. But the goods of $H_o$ are not in $A_o$, a contradiction.
 \end{itemize}
 If $U=N$, only the first case occurs. \qed
 \end{proof}
@@ -281,7 +283,7 @@ $g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\
 Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
 bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
 $\{g_1,g_2\}$ and $o$ the good $g_0$. Now nobody envies anybody, $z$ is a source with $H_z=\emptyset$, and the output
-is $X_z=\{g_4,g_3\}$, $X_x=\{g_1,g_2\}$, $X_o=\{g_0\}$.
+is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
 
 \section{Verification and an Open Problem}\label{sec:concl}
 
