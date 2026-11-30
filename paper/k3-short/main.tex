@@ -31,12 +31,7 @@ cycles of the envy graph until the unallocated goods can be given to agents that
 
 \section{Introduction}\label{sec:intro}
 
-Suppose a department lends its special machines, such as GPU servers, a TPU host and an FPGA board, to its research
-labs for a semester. Each machine goes to a single lab for the whole term. Each lab can use only a few of the
-machines, and every other machine is worth nothing to it. We show that a fair split, in the sense of \efxz{} defined
-below, always exists when each lab can use at most three machines.
-
-In general, a set $N$ of $n$ agents shares a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation
+A set $N$ of $n$ agents shares a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation
 $v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge0$. An allocation $A=(A_1,\dots,A_n)$ gives each agent $i$ a bundle
 $A_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every good is given out. Agent $i$
 \emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$, and $A$ is \emph{envy-free} (EF) if nobody envies anybody. A complete
@@ -60,8 +55,7 @@ agents~\cite{ChaudhuryGM20}, three types of agents~\cite{HVGNV25}, at most $n+3$
 agents with at most nine goods~\cite{AlkassarFM26}.
 
 \paragraph{Relevant goods.} Let $R_i=\{g\in M\st v_i(g)>0\}$ be the set of goods that agent $i$ values, which we call
-its \emph{relevant} goods, and let $k=\max_i|R_i|$. In the example above, $k$ is the largest number of machines that a
-lab can use.
+its \emph{relevant} goods, and let $k=\max_i|R_i|$.
 
 Every instance has $k\le m$, so a proof of existence for every value of $k$ would settle the general problem. Bounding
 $k$ is dual to the \emph{graph} setting, which bounds the number of agents that value each good. There, \efxz{}
