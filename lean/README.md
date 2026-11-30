@@ -47,8 +47,9 @@ CI runs it on every push and pull request.
 | Theorem 1 (existence, the algorithm) | `EFX.main`, `EFX.efx0_exists` (model), `EFX.run_correct` (lists) | `EFX/Algorithm.lean` |
 | At most `4n` exchanges | `EFX.coreExchanges_le` | `EFX/Algorithm.lean` |
 | The example of Section 6 | `EFX.example_output` (computed by the kernel) | `EFX/Algorithm.lean` |
-| Theorem 1 for real values | `EFX.main_ordered` | `EFX/Real.lean` |
-| Running time `O(n(n + m))` (Theorem 1, Section 6) | `EFX.running_time`: a counted program `EFX.algorithmC` returns `EFX.algorithm`'s allocation after at most `1130 (n + 1)(n + m + 1)` counted operations | `EFX/CostRun.lean` (the core: `EFX/CostCore.lean`) |
+| Theorem 1 for real values | `EFX.main_ordered`: the algorithm run directly on the values (`EFX.algorithmO`) is EFX₀ | `EFX/Real.lean` (the algorithm: `EFX/Ordered.lean`) |
+| The algorithm makes the same decisions on real values as on natural-number values with the same comparisons | `EFX.algorithmO_eq` | `EFX/Ordered.lean` |
+| Running time `O(n(n + m))` (Theorem 1, Section 6) | `EFX.running_time` (natural-number values) and `EFX.running_time_ordered` (real values): a counted program returns the algorithm's allocation after at most `1130 (n + 1)(n + m + 1)` counted operations | `EFX/CostRun.lean` (the core: `EFX/CostCore.lean`) |
 
 Where the paper's proof does not use a hypothesis, the Lean statement leaves it out, so the Lean result is slightly
 stronger: Lemma 3 does not need the first allocation to be valid; Lemmas 2, 4 and 5 and Theorem 3 do not need the
@@ -66,7 +67,8 @@ so allocations are complete), `EFX0`, and the number of relevant goods. The main
     theorem main (I : Inst) (hn : 0 < I.n) (h : ∀ i, numRelevant I i ≤ 3) : I.EFX0 (algorithm I hn)
 
 and `main_ordered` (`EFX/Real.lean`) is the same statement for values in any ordered type (for instance nonnegative
-reals), with the model of `EFX/RealValues.lean`.
+reals, with the model of `EFX/RealValues.lean`), for the algorithm `algorithmO` that makes every decision by
+comparing the values themselves.
 
 ## Files
 
@@ -80,13 +82,19 @@ reals), with the model of `EFX/RealValues.lean`.
 | `EFX/Completion.lean` | Section 4. |
 | `EFX/Exchanges.lean` | Section 5. |
 | `EFX/Algorithm.lean` | Section 6: the algorithm, Theorem 1, the bound on exchanges, the example. |
-| `EFX/RealValues.lean`, `EFX/Real.lean` | Values in an ordered type, and Theorem 1 for them. |
+| `EFX/RealValues.lean` | Values in an ordered type, and natural-number values that answer the same comparisons. |
+| `EFX/Ordered.lean` | The algorithm on values in an ordered type, with a comparison oracle, and `algorithmO_eq`. |
+| `EFX/Real.lean` | Theorem 1 on values in an ordered type. |
 | `EFX/Timed.lean` | A cost monad for counted programs. |
 | `EFX/CostCore.lean` | The counted core (draft, loop, completion): `O(n + m)` per iteration, with tables of holders, first preferrers, pair edges by source and the sizes of all `H_o`. |
-| `EFX/CostRun.lean` | The counted algorithm: relevant goods once, peeling in `O(n + m)` per round, the ranking, the core; `EFX.running_time`. |
+| `EFX/CostRun.lean` | The counted algorithm on values in an ordered type: relevant goods once, peeling in `O(n + m)` per round, the ranking, the core; `EFX.running_time_ordered`, and `EFX.running_time` as the case of natural numbers. |
 
-**What the running time does not cover.** That one counted unit is one step of a machine (the units are those of
-the unit-cost RAM: a list cell visited, a comparison, an addition, a read or write of an array entry; see the module
-docstring of `EFX/CostCore.lean`) is checked by reading the counted programs, not by Lean. The count is for
-natural-number values; for real values, the algorithm runs on the natural-number values of `EFX.nat_values_exist`,
-whose computation is not counted here (the archived formalization counts it in the comparison model).
+**Conventions.** The running time follows the usual convention of formal proofs about running time: the counted
+programs are written in a cost monad (`EFX/Timed.lean`) and charge one unit for each elementary operation of a
+unit-cost random-access machine (a list cell visited, a comparison or addition of two values or numbers, a read or
+write of an array entry; see the module docstring of `EFX/CostCore.lean`), and Lean proves that their value is the
+algorithm's output and that the total charge is at most `1130 (n + 1)(n + m + 1)`. That the charges are placed on
+every operation is checked by reading the counted programs. On real values every comparison is one call of the
+comparison oracle. Core Lean has no real numbers, so the results are proved for every type of values satisfying the
+axioms of `OrderedValue` (`EFX/RealValues.lean`); that the nonnegative reals satisfy them is the textbook fact that
+they form a totally ordered cancellative commutative monoid.

@@ -55,14 +55,18 @@ short paper.
 ## Status of the review
 
 - **Machine-checked** in Lean (`lean/`): every numbered result of the short paper, its example, the bound of 4n
-  exchanges, real values (through natural-number values that answer the same comparisons), and the running time (a
+  exchanges, real values (the algorithm run directly on the values, which makes the same decisions as on
+  natural-number values with the same comparisons), and the running time on natural-number and on real values (a
   counted program equal to the algorithm, at most 1130 (n + 1)(n + m + 1) steps). The archived
   formalization checks every result of the longer version's Sections 2–6 and appendices, its worked examples and its
   running time (a counted program equal to DE, at most 750 (n + 1)(n + m + 1) steps); Table 2 of that version
-  (Appendix F) maps its results to Lean theorems. Not formalized: that a counted unit matches a machine step (checked by reading the counted
-  program); that the nonnegative reals satisfy the axioms of Lean's class of values (core Lean has no real numbers);
-  that DE run directly on real values makes the same decisions as on their encoding; and a second, independently
-  found proof (`k3/simplify/po/potential/NOTES.md`), which the paper only mentions.
+  (Appendix F) maps its results to Lean theorems. As usual for formal proofs about running time, that each counted
+  unit is one machine step is checked by reading the counted programs, and core Lean has no real numbers, so the
+  results hold for every type of values satisfying the axioms of Lean's class of ordered values, which the
+  nonnegative reals satisfy (`lean/README.md`, "Conventions"). Not formalized in the archive: that DE run directly
+  on real values makes the same decisions as on their encoding (formalized for the short paper's algorithm:
+  `EFX.algorithmO_eq`), and a second, independently found proof (`k3/simplify/po/potential/NOTES.md`), which the
+  longer version only mentions.
 - **Reviewed by AI agents**, all separate sessions of the coding assistant (Claude Code) that helped write this work:
   the proof by a referee given only the written proof (`k3/simplify/po/referee/README.md`), the current proofs by a
   referee given only `long.tex`, a longer exposition of the same proofs (`k3/simplify/po/referee/simple/REPORT.md`,
