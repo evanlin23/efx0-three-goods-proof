@@ -1,0 +1,8 @@
+example of Section 6: output as stated in the paper, after one exchange
+random instances: 20000 all EFX0 with at most one bundle of more than two goods; most exchanges in a run: 3
+six-agent example: one exchange cycle with two champion edges, then the output of the earlier version
+core instances: 20000 all EFX0 with at most one bundle of more than two goods; exchanges per run: {0: 14023, 1: 4783, 2: 1090, 3: 103, 4: 1}
+
+real	0m7.840s
+user	0m7.722s
+sys	0m0.004s
