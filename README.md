@@ -55,8 +55,8 @@ short paper.
 ## Status of the review
 
 - **Machine-checked** in Lean (`lean/`): every numbered result of the short paper, its example, the bound of 4n
-  exchanges, and real values (through natural-number values that answer the same comparisons). The running time of a
-  counted implementation of the short paper's algorithm is being redone in the new formalization. The archived
+  exchanges, real values (through natural-number values that answer the same comparisons), and the running time (a
+  counted program equal to the algorithm, at most 1130 (n + 1)(n + m + 1) steps). The archived
   formalization checks every result of the longer version's Sections 2–6 and appendices, its worked examples and its
   running time (a counted program equal to DE, at most 750 (n + 1)(n + m + 1) steps); Table 2 of that version
   (Appendix F) maps its results to Lean theorems. Not formalized: that a counted unit matches a machine step (checked by reading the counted

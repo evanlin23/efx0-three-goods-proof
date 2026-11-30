@@ -323,22 +323,21 @@ edges. The completion of the source $z$ then gives $g_3$ to $z$.}
 
 \section{Verification and an Open Problem}\label{sec:concl}
 
-The results above, in an equivalent formulation, are machine-checked in core Lean~4~\cite{Repo}, including the
-algorithm, its bound of $4n$ exchanges, real values and the running time of an implementation. The Lean files use
-older names for some notions, listed below. Lean's arcs point the way goods move, so they are our edges reversed.
+The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here. The formalization
+follows the sections of this paper and also covers the bound of $4n$ exchanges, real values, and the running time of
+an implementation of the algorithm, at most $1130(n+1)(n+m+1)$ counted operations. Each numbered result is one Lean
+theorem.
 \begin{center}\small
 \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
 \toprule
-This paper & Lean files \\
+Result & Lean theorem \\
 \midrule
-$i$ prefers $g$ & $i$ needs $g$ \\
-pool & junk \\
-rank & utility \\
-envy edge & need arc (reversed) \\
-pair edge & exposure arc (reversed) \\
-tail and label of a pair edge & exposed agent, protecting good \\
-augmenting path & pair chain \\
-source that can absorb the pool & valid absorber \\
+Lemma~\ref{lem:peel}, Lemma~\ref{lem:draft}, Lemma~\ref{lem:stay} & \texttt{peeling}, \texttt{draft\_valid}, \texttt{monotonicity} \\
+Theorem~\ref{thm:sound} & \texttt{completion\_efx0} \\
+Lemma~\ref{lem:ring}, Lemma~\ref{lem:chain} & \texttt{rotation}, \texttt{augmentingPath} \\
+Theorem~\ref{thm:improve} & \texttt{improvement} \\
+Theorem~\ref{thm:main} & \texttt{main}, \texttt{running\_time}, \texttt{main\_ordered} (real values) \\
+the example of Section~\ref{sec:algo} & \texttt{example\_output} \\
 \bottomrule
 \end{tabular}
 \end{center}
