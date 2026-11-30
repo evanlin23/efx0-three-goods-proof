@@ -47,6 +47,6 @@ The case of four goods per agent appears only as an open problem.
   - 20,000 core instances with heavy contention.
 
   Output: `examples/check_output.txt`. Exit status 0 iff all checks pass.
-- The Lean formalization (`lean/`) is unchanged. §7 of the paper maps its names to the ones used here.
+- The Lean formalization (`lean/`) is unchanged. The table above gives its names next to the ones the paper uses; §7 of the paper points here.
 
 Build: `pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live with `texlive-latex-extra`).

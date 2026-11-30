@@ -82,7 +82,7 @@ def solve(n, m, v):
         P = pool()
         nc = next((x for x in A if Y[x] == frozenset([a[x]]) and b[x] in P and c[x] in P), None)
         before = Phi()
-        if nc is not None:                       # augmenting path (Lemma 4)
+        if nc is not None:                       # augmenting path (Lemma 5)
             js, cycle = [nc], None
             while True:
                 inc = edges_into(js[-1])
@@ -91,7 +91,7 @@ def solve(n, m, v):
                 if nxt in js:
                     cycle = js.index(nxt); break
                 js.append(nxt)
-            if cycle is not None:                # envy cycle js[s] -> js[-1] -> ... -> js[s+1] -> js[s]: rotate (Lemma 5)
+            if cycle is not None:                # envy cycle js[s] -> js[-1] -> ... -> js[s+1] -> js[s]: rotate (Lemma 4)
                 s_ = cycle
                 cyc = [js[s_]] + list(reversed(js[s_ + 1:]))
                 assert len(cyc) >= 2

@@ -24,8 +24,8 @@ division. We study it by bounding the number of goods that each agent values. We
 values at most three goods, then a complete \efxz{} allocation exists and can be computed in $O(n(n+m))$ time for $n$
 agents and $m$ goods. \efxz{} is the version of EFX in which an envious agent may remove any good from the other
 bundle, including goods it values at zero. The algorithm maintains a partial allocation and rotates bundles along
-cycles of the envy graph until the unallocated goods can be given to agents that nobody envies. Whether the same holds
-when every agent values at most four goods is open.
+cycles of the envy graph until the unallocated goods can be given to agents that nobody envies. Whether complete
+\efxz{} allocations exist when every agent values at most four goods is open.
 \keywords{Fair division \and EFX \and Envy graph \and Indivisible goods}
 \end{abstract}
 
@@ -57,8 +57,7 @@ two versions agree when all values are positive.
 Whether complete EFX allocations always exist is one of the main open problems of discrete fair
 division~\cite{AmanatidisBFV22}. They are known to exist for two agents~\cite{PlautR20}, three
 agents~\cite{ChaudhuryGM20}, three types of agents~\cite{HVGNV25}, at most $n+3$ goods~\cite{Mahara21}, and four
-agents with at most nine goods~\cite{AlkassarFM26}. If some goods may stay unallocated, there is always an EFX
-allocation of all but fewer than $n$ goods in which nobody envies the set of unallocated goods~\cite{ChaudhuryKMS21}.
+agents with at most nine goods~\cite{AlkassarFM26}.
 
 \paragraph{Relevant goods.} Let $R_i=\{g\in M\st v_i(g)>0\}$ be the set of goods that agent $i$ values, which we call
 its \emph{relevant} goods, and let $k=\max_i|R_i|$. In the example above, $k$ is the largest number of machines that a
@@ -70,7 +69,7 @@ allocations exist when each good is valued by at most two agents~\cite{Christodo
 
 The case $k\le2$ is easy. Let the agents leave one at a time, each with its favorite remaining good, and let the last
 agent take all goods that remain. An agent that values at most two goods values everything left after its turn at
-most as much as its own good, so the result is \efxz{} (Section~\ref{sec:peel}).
+most as much as its own good, so the result is \efxz{} (Lemma~\ref{lem:peel}).
 
 Three goods are the first case in which a bundle can hurt an agent by containing two of its goods. Suppose an agent
 values $a$, $b$, $c$ at $4$, $3$, $2$ and holds $a$. If $b$ and $c$ end up in one bundle with a third good, then
@@ -85,16 +84,15 @@ If every agent positively values at most three goods, then a complete \efxz{} al
 computed in $O(n(n+m))$ time.
 \end{theorem}
 
-Section~\ref{sec:peel} reduces the problem to agents that value exactly three goods. Sections~\ref{sec:states}
-to~\ref{sec:improve} build a partial allocation and improve it by rotating bundles along cycles of the envy
-graph~\cite{LiptonMMS04}, and Section~\ref{sec:algo} states the algorithm.
+Section~\ref{sec:peel} reduces the problem to agents that value exactly three goods, and
+Sections~\ref{sec:states} to~\ref{sec:algo} give the algorithm.
 
 \section{Peeling and the Core Case}\label{sec:peel}
 
 Goods and agents are numbered, and ties are broken by these numbers.
 
 \begin{lemma}[peeling]\label{lem:peel}
-Let $i\in N$ and $P\subseteq M$ with $|P|\le1$ and $v_i(P)\ge v_i(M\setminus P)$. If the instance with agents
+In any instance with agents $N$ and goods $M$, let $i\in N$ and $P\subseteq M$ with $|P|\le1$ and $v_i(P)\ge v_i(M\setminus P)$. If the instance with agents
 $N\setminus\{i\}$ and goods $M\setminus P$ has an \efxz{} allocation $Z$, then $Z$ together with $A_i=P$ is \efxz{}.
 \end{lemma}
 
@@ -124,7 +122,8 @@ $\{b_i\}$, $\{a_i\}$, $\{b_i,c_i\}$, of \emph{rank} $0,1,2,3,4$ respectively, wi
 The \emph{potential} $\Phi(Y)$ is the sum of all ranks, an integer in $[0,4n]$.
 \end{definition}
 
-Because $v_i(a_i)<v_i(b_i)+v_i(c_i)$, a holding of higher rank is never worth less to its holder.
+Since $v_i(a_i)\ge v_i(b_i)\ge v_i(c_i)$ and $v_i(a_i)<v_i(b_i)+v_i(c_i)$, a holding of higher rank is never worth
+less to its holder, however ties are broken.
 
 \begin{definition}[envy graph]
 An agent $i\notin U$ \emph{prefers} a good $g\in R_i$ if $\{g\}$ has a higher rank for $i$ than $Y_i$. The
@@ -133,10 +132,9 @@ an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ i
 agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
 \end{definition}
 
-This is the envy graph of~\cite{LiptonMMS04} for the strict preferences given by the ranks. In a valid allocation
-nobody prefers a good of the pool, much like the unenvied pool of~\cite{ChaudhuryKMS21}, and so a final bundle of two
-or more goods will contain no good that anybody prefers. A source holds nothing or a single good that nobody prefers.
-In a valid allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
+This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks, and validity resembles the
+unenvied pool of~\cite{ChaudhuryKMS21}. A source holds nothing or a single good that nobody prefers. In a valid
+allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
 
 \begin{lemma}[draft]\label{lem:draft}
 If the agents, in any order, each take the highest-ranked of $a_i,b_i,c_i$ not yet taken (or nothing), the result is
@@ -167,7 +165,7 @@ pool.
 \begin{definition}[pair edges]
 Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$ and $\{b_x,c_x\}=\{y_o,h\}$ for some
 $h\in P$ gives a \emph{pair edge} $x\to o$ with \emph{label} $h$. So $x$ would trade its top good for $o$'s good plus
-the pool good $h$. Let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing).
+the pool good $h$. Pair edges end at sources by definition. Let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing).
 Source $o$ \emph{can absorb} the pool if $|H_o|\le|S|-1$. Its \emph{completion} gives the goods of $H_o$ to distinct
 sources other than $o$, one each, and the rest of the pool to $o$. Everyone else keeps its holding.
 \end{definition}
@@ -198,24 +196,6 @@ If $U=N$, only the first case occurs. \qed
 
 \section{Exchanges}\label{sec:improve}
 
-\begin{lemma}[augmenting path]\label{lem:chain}
-Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
-edge, let $j_{t+1}$ be the first agent with an edge $j_{t+1}\to j_t$. If an agent repeats, the agents from its first
-occurrence on form a cycle of envy edges, and Lemma~\ref{lem:ring} applies. Otherwise the walk stops at a source
-$j_k$ ($k\ge0$). Then let $x$ take $\{b_x,c_x\}$ and each $j_t$, $1\le t\le k$, take the good of $j_{t-1}$, with the
-old good of $j_k$, if any, returned to the pool. This gives a valid partial allocation in which $x,j_1,\dots,j_k$ have
-higher ranks and every other agent has the same rank.
-\end{lemma}
-
-\begin{proof}
-Agent $x$ holds its top good, so it prefers nothing and has no outgoing edge. Hence $j_t\ne x$ for $t\ge1$. If
-$j_s=j_t$ with $s<t$ is the first repeat, then $j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is a cycle of
-envy edges between distinct agents, of length at least two since nobody prefers its own good. Otherwise $x$ goes from
-rank $3$ to $4$, and each $j_t$ receives a good it prefers. A preferred good is neither $b_x$ nor $c_x$, which are in
-the pool. If it is held by $j_t$, then $t<k$ (nobody prefers the good of the source $j_k$), and $j_{t+1}$ now holds it
-alone. Lemma~\ref{lem:stay} gives validity. \qed
-\end{proof}
-
 \begin{definition}[exchange cycles]
 An \emph{exchange cycle} is a cycle $w_0\to w_1\to\dots\to w_{k-1}\to w_0$ ($k\ge2$) of distinct agents outside $U$,
 each holding a single good $y_t$, in which every edge is an envy edge or a pair edge, and the labels of the pair edges
@@ -236,6 +216,24 @@ labels are distinct pool goods, so the result is a partial allocation. Let $g$ b
 If $j$ is off the cycle, it keeps $g$. If $j=w_{t+1}$, then $j$ has an incoming envy edge, so it is not a source. The
 edge into it is therefore an envy edge (pair edges end at sources), and $w_t$ now holds $g$ alone.
 Lemma~\ref{lem:stay} gives validity. \qed
+\end{proof}
+
+\begin{lemma}[augmenting path]\label{lem:chain}
+Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
+edge, let $j_{t+1}$ be the first agent with an edge $j_{t+1}\to j_t$. If an agent repeats, the agents from its first
+occurrence on form a cycle of envy edges, which is an exchange cycle, and Lemma~\ref{lem:ring} applies. Otherwise the walk stops at a source
+$j_k$ ($k\ge0$). Then let $x$ take $\{b_x,c_x\}$ and each $j_t$, $1\le t\le k$, take the good of $j_{t-1}$, with the
+old good of $j_k$, if any, returned to the pool. This gives a valid partial allocation in which $x,j_1,\dots,j_k$ have
+higher ranks and every other agent has the same rank.
+\end{lemma}
+
+\begin{proof}
+Agent $x$ holds its top good, so it prefers nothing and has no outgoing edge. Hence $j_t\ne x$ for $t\ge1$. If
+$j_s=j_t$ with $s<t$ is the first repeat, then $j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is a cycle of
+envy edges between distinct agents, of length at least two since nobody prefers its own good. Otherwise $x$ goes from
+rank $3$ to $4$, and each $j_t$ receives a good it prefers. A preferred good is neither $b_x$ nor $c_x$, which are in
+the pool. If it is held by $j_t$, then $t<k$ (nobody prefers the good of the source $j_k$), and $j_{t+1}$ now holds it
+alone. Lemma~\ref{lem:stay} gives validity. \qed
 \end{proof}
 
 \begin{theorem}[improvement]\label{thm:improve}
@@ -265,16 +263,18 @@ Otherwise run the draft of Lemma~\ref{lem:draft} in index order, and repeat the 
 \end{enumerate}
 
 \begin{proof}[of Theorem~\ref{thm:main}]
-Peeling is correct by Lemma~\ref{lem:peel}, by induction on the rounds. In the core case the draft is valid. Each
-exchange keeps validity and raises $\Phi$ by at least one (Lemmas~\ref{lem:chain} and~\ref{lem:ring}). Since
+Peeling is correct by Lemma~\ref{lem:peel}, applied in each round to the agents and goods that remain. In the core case the draft is valid. Each
+exchange keeps validity and raises $\Phi$ by at least one (Lemmas~\ref{lem:ring} and~\ref{lem:chain}). Since
 $\Phi\le4n$, there are at most $4n$ exchanges. By Theorem~\ref{thm:improve}, step~3 always finds a cycle, so the loop
 ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
 
-For the running time, the relevant goods and rankings are found in $O(nm)$ time, and the peeling rounds take $O(n^2)$
-time in total. Each iteration of the loop takes $O(n+m)$ time. Under (NC), $x$ gives a pair edge into $o$ exactly when
-one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair edge and all
-sets $H_o$ are found in one pass. With at most $4n+1$ iterations, the total is $O(n(n+m))$. Every decision compares
-sums of at most two values of one agent. \qed
+For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
+$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, the peeling test for
+one agent takes constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
+prefers at most three goods, so the envy graph has at most $3n$ edges. Under (NC), $x$ gives a pair edge into $o$
+exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
+edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
+iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
 \end{proof}
 
 \paragraph{Example.} Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
@@ -282,17 +282,14 @@ $g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft giv
 $g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
 Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
 bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
-$\{g_1,g_2\}$ and $o$ the good $g_0$. Now nobody envies anybody, $z$ is a source with $H_z=\emptyset$, and the output
-is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
+$\{g_1,g_2\}$ and $o$ the good $g_0$. Now nobody envies anybody, the sources are $z$ and $o$ with
+$H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
 
 \section{Verification and an Open Problem}\label{sec:concl}
 
-The results above, in an equivalent formulation, are machine-checked in core Lean~4 in~\cite{Repo}, including the
+The results above, in an equivalent formulation, are machine-checked in core Lean~4~\cite{Repo}, including the
 algorithm, its bound of $4n$ exchanges, real values and the running time of an implementation. The Lean files use
-other names. They say \emph{needs} for preferred goods, \emph{junk} for the pool, \emph{utility} for rank,
-\emph{exposed} agents and \emph{protecting goods} for tails and labels of pair edges, \emph{need arcs} and
-\emph{exposure arcs} for envy and pair edges (pointing the way goods move, opposite to our edges), \emph{pair chain}
-for an augmenting path, and \emph{valid absorber} for a source that can absorb.
+older names for some notions, and the repository lists how they correspond to the names used here.
 
 Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation? For
 EFX, Viswanathan and Mehta~\cite{ViswanathanM24} announce a positive answer.
