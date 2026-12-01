@@ -136,10 +136,11 @@ an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ i
 agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
 \end{definition}
 
-This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Chaudhury et
-al.~\cite{ChaudhuryKMS21} show that some EFX allocation of all but fewer than $n$ goods leaves a set of unallocated
-goods that nobody envies, and validity plays the same role for our pool. A source holds nothing or a single good that nobody prefers. In a valid
-allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
+This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Validity is what will let us
+give away the pool at the end. Since nobody prefers a good of the pool or of a pair, a bundle that receives pool
+goods contains no good that anybody prefers (see the proof of Theorem~\ref{thm:sound}). Chaudhury et al.~\cite{ChaudhuryKMS21} use a
+similar idea, a set of unallocated goods that no agent envies. A source holds nothing or a single good that nobody
+prefers. In a valid allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
 
 \begin{lemma}[draft]\label{lem:draft}
 If the agents, in any order, each take the highest-ranked of $a_i,b_i,c_i$ not yet taken (or nothing), the result is
@@ -162,10 +163,16 @@ A good preferred by $i$ in $Y'$ is ranked by $i$ above $Y'_i$, hence above $Y_i$
 \section{Giving Out the Pool}\label{sec:finish}
 
 Giving the pool to a source $o$ can fail only if some agent $x$ holds its top good $a_x$ while $b_x$ and $c_x$ both end
-up in $o$'s bundle together with a third good. The following condition rules out that $b_x$ and $c_x$ are both in the
-pool.
+up in $o$'s bundle together with a third good. Since $o$ holds at most one good, this can happen in two ways. Either
+$b_x$ and $c_x$ are both in the pool, or one of them is $o$'s good and the other is in the pool. The first way is
+excluded by the following condition.
 
 \smallskip\noindent\textbf{(NC)} No agent $x$ with $Y_x=\{a_x\}$ has $b_x,c_x\in P$.\smallskip
+
+\noindent (NC) can fail, for instance right after the draft. If it fails for $x$, then $x$ can take its pair from the
+pool, which raises its rank, and Lemma~\ref{lem:chain} in Section~\ref{sec:improve} shows how to do this while keeping
+the allocation valid. So the algorithm gives out the pool only when (NC) holds. The second way is described by pair
+edges.
 
 \begin{definition}[pair edges]
 Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$ and $\{b_x,c_x\}=\{y_o,h\}$ for some
