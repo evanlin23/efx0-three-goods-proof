@@ -71,8 +71,8 @@ Three goods are the first case in which a bundle can hurt an agent by containing
 values $a$, $b$, $c$ at $4$, $3$, $2$ and holds $a$. If $b$ and $c$ end up in one bundle with a third good, then
 removing the third good leaves $b$ and $c$, worth $5>4$. Zero values matter here. If the third good is worth $0$ to
 the agent, this bundle violates \efxz{} but not EFX, and when each agent values only a few goods, most values are $0$.
-For this reason, an announced result for EFX with at most four relevant goods per agent~\cite{ViswanathanM24} does not
-imply ours. Several existence proofs~\cite{ChaudhuryGM20,Mahara21,HVGNV25} first reduce to instances in which all
+For this reason, a result for EFX with at most four relevant goods per agent, stated in an extended
+abstract~\cite{ViswanathanM24}, does not imply ours. Several existence proofs~\cite{ChaudhuryGM20,Mahara21,HVGNV25} first reduce to instances in which all
 values are positive, a step that does not preserve $k$.
 
 \begin{theorem}\label{thm:main}
@@ -352,7 +352,7 @@ gives $g_3$ to $z$.}
 \label{fig:example}
 \end{figure}
 
-\section{Verification and an Open Problem}\label{sec:concl}
+\section{Verification}\label{sec:concl}
 
 The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here. The formalization
 follows the sections of this paper and also covers the bound of $4n$ exchanges, real values, and the running time of
@@ -374,8 +374,11 @@ the example of Section~\ref{sec:algo} & \texttt{example\_output} \\
 \end{tabular}
 \end{center}
 
-Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation? For
-EFX, Viswanathan and Mehta~\cite{ViswanathanM24} announce a positive answer.
+\section{Open Problem}\label{sec:open}
+
+Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation?
+Viswanathan and Mehta~\cite{ViswanathanM24} state a positive answer for EFX in an extended abstract. As explained in
+Section~\ref{sec:intro}, a result for EFX does not settle the question for \efxz{}.
 
 \paragraph{Acknowledgments.} The proofs, Lean formalization and text were developed with the assistance of AI coding
 agents (Claude Code). Besides the Lean check of Section~\ref{sec:concl}, a separate implementation of the algorithm,
