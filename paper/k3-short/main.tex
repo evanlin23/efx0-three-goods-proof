@@ -67,10 +67,11 @@ The case $k\le2$ is easy. Let the agents leave one at a time, each with its favo
 agent take all goods that remain. An agent that values at most two goods values everything left after its turn at
 most as much as its own good, so the result is \efxz{} (Lemma~\ref{lem:peel}).
 
-Three goods are the first case in which a bundle can hurt an agent by containing two of its goods. Suppose an agent
+With three relevant goods, a single bundle can contain two goods of an agent that holds the third. Suppose an agent
 values $a$, $b$, $c$ at $4$, $3$, $2$ and holds $a$. If $b$ and $c$ end up in one bundle with a third good, then
-removing the third good leaves $b$ and $c$, worth $5>4$. Zero values matter here. If the third good is worth $0$ to
-the agent, this bundle violates \efxz{} but not EFX, and when each agent values only a few goods, most values are $0$.
+removing the third good leaves $b$ and $c$, worth $5>4$. If the third good is worth $0$ to the agent, this bundle
+violates \efxz{} but not EFX. Such goods are common, since an agent that values only a few goods values most goods at
+$0$.
 For this reason, a result for EFX with at most four relevant goods per agent, stated in an extended
 abstract~\cite{ViswanathanM24}, does not imply ours. Several existence proofs~\cite{ChaudhuryGM20,Mahara21,HVGNV25} first reduce to instances in which all
 values are positive, a step that does not preserve $k$.
@@ -138,8 +139,8 @@ an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ i
 agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
 \end{definition}
 
-This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Validity is what will let us
-give away the pool at the end. Since nobody prefers a good of the pool or of a pair, a bundle that receives pool
+This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Validity lets us give away
+the pool at the end. Since nobody prefers a good of the pool or of a pair, a bundle that receives pool
 goods contains no good that anybody prefers (see the proof of Theorem~\ref{thm:sound}). Chaudhury et al.~\cite{ChaudhuryKMS21} use a
 similar idea, a set of unallocated goods that no agent envies. A source holds nothing or a single good that nobody
 prefers. In a valid allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
@@ -181,8 +182,7 @@ Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$
 $h\in P$ gives a \emph{pair edge} $x\to o$ with \emph{label} $h$.
 \end{definition}
 
-So $x$ would trade its top good for $o$'s good plus the pool good $h$, and $o$ must not receive $h$. Pair edges end
-at sources by definition. Figure~\ref{fig:example} shows a pair edge in the example of Section~\ref{sec:algo}.
+So $x$ would trade its top good for $o$'s good plus the pool good $h$. Pair edges end at sources by definition. Figure~\ref{fig:example} shows a pair edge in the example of Section~\ref{sec:algo}.
 
 \begin{definition}[absorbing the pool]
 For a source $o$, let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing).
