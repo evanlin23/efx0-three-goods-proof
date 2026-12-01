@@ -29,7 +29,7 @@ has at most two goods and an agent prefers at most three, so both are first-wins
 are built once.
 
 **One step** (`stepC`):
-1. (NC) for each agent. If it fails at `x`, Lemma 5 (`augC`): the walk along first envy edges with an array of the
+1. (NC) for each agent. If it fails at `x`, Lemma 4 (`augC`): the walk along first envy edges with an array of the
    visited agents (`walkC`), then the shift along the path (`shiftC`: the successor of each agent of the path by
    `assocC`, and a new rank table) or the rotation of the envy cycle (`cycTabsC`: membership and `cnext` tables;
    `rotateC`: a new rank table).
@@ -1456,7 +1456,7 @@ def shiftC (r : Fin n → Nat) (x : Fin n) (js : List (Fin n)) : Timed (Fin n �
   let nx ← assocC Z N0
   mkTable n (shEntryC R r x nx)
 
-/-- **Lemma 5 (augmenting path)**: walk backwards from `x` along first envy edges, then shift along the path or
+/-- **Lemma 4 (augmenting path)**: walk backwards from `x` along first envy edges, then shift along the path or
 rotate the envy cycle. -/
 def augC (r : Fin n → Nat) (F : Frame n m) (agents : List (Fin n)) (x : Fin n) : Timed (Fin n → Nat) := do
   let len ← lengthC agents
@@ -1630,7 +1630,7 @@ def notPairC (r : Fin n → Nat) (i : Fin n) : Timed Bool := do
   pure (decide (k ≠ 4))
 
 /-- **One step of the loop** (`EFX.step`) in `O(n + m)`: the tables of the state; (NC) for each agent; if it fails,
-Lemma 5; otherwise the pair edges and sources, the test "can absorb" for each agent, and Theorem 3. -/
+Lemma 4; otherwise the pair edges and sources, the test "can absorb" for each agent, and Theorem 3. -/
 def stepC (inA : Fin n → Bool) (inG : Fin m → Bool) (agents : List (Fin n)) (r : Fin n → Nat) :
     Timed (Step (Fin n)) := do
   let F ← frameC R agents r

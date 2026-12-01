@@ -11,9 +11,9 @@ This file follows Section 4 of `paper/k3-short/main.tex`, over the partial alloc
 - `PairEdge R agents goods r x o h` (**Definition 3, pair edges**): `o` is a source holding a single good `y`, the
   listed agent `x` holds its top good, and `{b x, c x} = {y, h}` for the pool good `h`, the label. `pairLabel`
   computes the label of the pair edge `x → o`, if there is one (`pairLabel_eq_some`).
-- `labelsInto R agents goods r o`: the set `H_o` of labels of pair edges into `o`, as a duplicate-free list.
-- `CanAbsorb R agents goods r o`: `o` is a source and `|H_o| ≤ |S| - 1`.
-- `completion R agents goods r o`: the completion of `o`. Every listed agent keeps its holding, the goods of `H_o`
+- `labelsInto R agents goods r o` (**Definition 4**): the set `H_o` of labels of pair edges into `o`, as a duplicate-free list.
+- `CanAbsorb R agents goods r o` (**Definition 4**): `o` is a source and `|H_o| ≤ |S| - 1`.
+- `completion R agents goods r o` (**Definition 4**): the completion of `o`. Every listed agent keeps its holding, the goods of `H_o`
   go to distinct sources other than `o` (the `k`-th label, in the order of `labelsInto`, to the `k`-th source other
   than `o`, in the order of `agents`), and the rest of the pool goes to `o`.
 
@@ -85,7 +85,7 @@ def pairLabel (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Na
 def labelsInto (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Nat) (o : A) : List G :=
   nub (agents.filterMap (fun x => pairLabel R agents goods r x o))
 
-/-- **Definition 3.** Source `o` can absorb the pool if `|H_o| ≤ |S| - 1`. -/
+/-- **Definition 4 (absorbing the pool).** Source `o` can absorb the pool if `|H_o| ≤ |S| - 1`. -/
 def CanAbsorb (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Nat) (o : A) : Prop :=
   IsSource R agents r o ∧ (labelsInto R agents goods r o).length + 1 ≤ (sources R agents r).length
 
@@ -93,7 +93,7 @@ instance (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Nat) (o
     Decidable (CanAbsorb R agents goods r o) := by
   unfold CanAbsorb; infer_instance
 
-/-- **Definition 3 (completion).** Every listed agent keeps its holding; the goods of `H_o` go to distinct sources
+/-- **Definition 4 (completion).** Every listed agent keeps its holding; the goods of `H_o` go to distinct sources
 other than `o`, one each, and the rest of the pool goes to `o`. -/
 def completion (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Nat) (o : A) : G → A := fun g =>
   match agents.find? (fun i => decide (g ∈ R.holding i (r i))) with

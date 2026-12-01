@@ -37,11 +37,11 @@ CI runs it on every push and pull request.
 | Definition 2 (envy graph) | `EFX.Prefers`, `EFX.EnvyEdge`, `EFX.IsSource`, `EFX.Valid` | `EFX/Partial.lean` |
 | Lemma 2 (draft) | `EFX.draft_valid` | `EFX/Partial.lean` |
 | Lemma 3 (monotonicity) | `EFX.monotonicity` | `EFX/Partial.lean` |
-| (NC), Definition 3 (pair edges, `H_o`, can absorb, completion) | `EFX.NC`, `EFX.PairEdge`, `EFX.labelsInto`, `EFX.CanAbsorb`, `EFX.completion` | `EFX/Completion.lean` |
+| (NC), Definition 3 (pair edges), Definition 4 (`H_o`, can absorb, completion) | `EFX.NC`, `EFX.PairEdge`, `EFX.labelsInto`, `EFX.CanAbsorb`, `EFX.completion` | `EFX/Completion.lean` |
 | Theorem 2 (completion) | `EFX.completion_efx0` | `EFX/Completion.lean` |
-| Definition 4 (exchange cycles), rotating | `EFX.IsExchangeCycle`, `EFX.rotate` | `EFX/Exchanges.lean` |
-| Lemma 4 (rotation) | `EFX.rotation` | `EFX/Exchanges.lean` |
-| Lemma 5 (augmenting path) | `EFX.augmentingPath` | `EFX/Exchanges.lean` |
+| Definition 5 (exchange cycles), rotating | `EFX.IsExchangeCycle`, `EFX.rotate` | `EFX/Exchanges.lean` |
+| Lemma 4 (augmenting path) | `EFX.augmentingPath` | `EFX/Exchanges.lean` |
+| Lemma 5 (rotation) | `EFX.rotation` | `EFX/Exchanges.lean` |
 | Theorem 3 (improvement) | `EFX.improvement` | `EFX/Exchanges.lean` |
 | The algorithm (Section 6) | `EFX.run`, `EFX.core`, `EFX.step`, `EFX.loop`, `EFX.algorithm` | `EFX/Algorithm.lean` |
 | Theorem 1 (existence, the algorithm) | `EFX.main`, `EFX.efx0_exists` (model), `EFX.run_correct` (lists) | `EFX/Algorithm.lean` |
@@ -55,8 +55,8 @@ Where the paper's proof does not use a hypothesis, the Lean statement leaves it 
 stronger: Lemma 3 does not need the first allocation to be valid; Lemmas 2, 4 and 5 and Theorem 3 do not need the
 ranking to be well formed (three distinct goods per agent); and Theorem 3 needs neither validity nor (NC).
 
-The paper's cycle `w₀ → ⋯ → w_{k-1} → w₀` is a list `C` with the cyclic successor `cnext C`; Definition 4 in Lean
-allows any permutation of `C`, so Lemma 4 covers a union of disjoint cycles.
+The paper's cycle `w₀ → ⋯ → w_{k-1} → w₀` is a list `C` with the cyclic successor `cnext C`; Definition 5 in Lean
+allows any permutation of `C`, so Lemma 5 covers a union of disjoint cycles.
 
 ## Trusted base
 

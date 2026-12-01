@@ -82,7 +82,7 @@ def solve(n, m, v):
         P = pool()
         nc = next((x for x in A if Y[x] == frozenset([a[x]]) and b[x] in P and c[x] in P), None)
         before = Phi()
-        if nc is not None:                       # augmenting path (Lemma 5)
+        if nc is not None:                       # augmenting path (Lemma 4)
             js, cycle = [nc], None
             while True:
                 inc = edges_into(js[-1])

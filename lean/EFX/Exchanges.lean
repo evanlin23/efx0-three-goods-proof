@@ -6,11 +6,11 @@ import EFX.Completion
 This file follows Section 5 of `paper/k3-short/main.tex`, over the partial allocations of `EFX/Partial.lean` and
 the pair edges of `EFX/Completion.lean`.
 
-**Definition 4 (exchange cycles).** `IsExchangeCycle R agents goods r C next label`: `C` is a duplicate-free list
+**Definition 5 (exchange cycles).** `IsExchangeCycle R agents goods r C next label`: `C` is a duplicate-free list
 of listed agents, `next` permutes `C`, and every `w ∈ C` has an edge `w → next w`: an envy edge if
 `label w = none`, a pair edge with label `h` if `label w = some h`; the labels are distinct. The paper's cycle
 `w₀ → w₁ → ⋯ → w_{k-1} → w₀` is the case `C = [w₀, …, w_{k-1}]` with `next = cnext C`, the cyclic successor in the
-list; the definition allows any permutation, so Lemma 4 is proved for a union of disjoint cycles. `rotate` is the
+list; the definition allows any permutation, so Lemma 5 is proved for a union of disjoint cycles. `rotate` is the
 rotation: `w` gets the good of `next w` (rank `R.rankOf w y`), or its pair (rank `4`) along a pair edge.
 
 **Walks.** `walk pred fuel js` follows a predecessor function backwards from the head of `js` (the walk so far,
@@ -19,13 +19,14 @@ the repeated one on). `walk_spec` is what such a walk returns. `firstEnvier R ag
 with an envy edge into `j`.
 
 **Results.**
-- `rotation` (**Lemma 4, rotation**): rotating an exchange cycle of a valid partial allocation gives a valid
-  partial allocation in which every agent of the cycle has a higher rank and every other agent the same rank.
-- `augmentingPath` (**Lemma 5, augmenting path**): let `x` hold its top good while `b x`, `c x` are in the pool,
+- `augmentingPath` (**Lemma 4, augmenting path**): let `x` hold its top good while `b x`, `c x` are in the pool,
   and walk backwards from `x` along first envy edges. If an agent repeats, the agents from its first occurrence on
-  form an exchange cycle of envy edges. Otherwise the walk `js = [j_k, …, j_1, x]` stops at a source; `shift`
+  form an exchange cycle of envy edges, whose rotation is covered by Lemma 5 (`rotation`; the paper
+  proves this case directly, and Lean proves Lemma 5 first). Otherwise the walk `js = [j_k, …, j_1, x]` stops at a source; `shift`
   gives `x` its pair and each `j_t` the good of `j_{t-1}`, and the result is a valid partial allocation in which
   `x, j_1, …, j_k` have higher ranks and every other agent the same rank.
+- `rotation` (**Lemma 5, rotation**): rotating an exchange cycle of a valid partial allocation gives a valid
+  partial allocation in which every agent of the cycle has a higher rank and every other agent the same rank.
 - `improvement` (**Theorem 3, improvement**): if the partial allocation is valid, satisfies (NC), not every agent
   holds its pair, and no source can absorb the pool, then `improveCycle` is a nonempty exchange cycle. It chooses,
   for each source in turn, the first pair edge into it whose label is new (`chosen`), and walks backwards from the
@@ -39,9 +40,9 @@ namespace EFX
 
 variable {A G : Type} [DecidableEq A] [DecidableEq G]
 
-/-! ### Definition 4 and Lemma 4 -/
+/-! ### Definition 5 and Lemma 5 -/
 
-/-- **Definition 4 (exchange cycles).** `C` lists distinct agents, `next` permutes them, and every `w ∈ C` has an
+/-- **Definition 5 (exchange cycles).** `C` lists distinct agents, `next` permutes them, and every `w ∈ C` has an
 envy edge `w → next w` (if `label w = none`) or a pair edge `w → next w` with label `h` (if `label w = some h`);
 the labels of the pair edges are distinct. -/
 def IsExchangeCycle (R : Ranking A G) (agents : List A) (goods : List G) (r : A → Nat) (C : List A)
@@ -65,7 +66,7 @@ def rotate (R : Ranking A G) (r : A → Nat) (C : List A) (next : A → A) (labe
         | none => r w
     else r w
 
-/-! #### Helper lemmas for Lemma 4 -/
+/-! #### Helper lemmas for Lemma 5 -/
 
 /-- The rank of a single good is at most `3`. -/
 theorem rankOf_le (R : Ranking A G) (i : A) (g : G) : R.rankOf i g ≤ 3 := by
@@ -142,7 +143,7 @@ theorem rotate_of_none {i : A} {y : G} (hi : i ∈ C) (hl : label i = none)
 
 end rotate
 
-/-- **Lemma 4 (rotation).** Rotating an exchange cycle of a valid partial allocation gives a valid partial
+/-- **Lemma 5 (rotation).** Rotating an exchange cycle of a valid partial allocation gives a valid partial
 allocation in which every agent of the cycle has a higher rank and every other agent has the same rank. -/
 theorem rotation {R : Ranking A G} {agents : List A} {goods : List G} {r : A → Nat} {C : List A} {next : A → A}
     {label : A → Option G} (hP : IsPartial R agents r)
@@ -469,7 +470,7 @@ theorem cnext_perm {C : List A} (hC : C.Nodup) :
   have := zip_snd_inj hnd (cnext_mem_zip hw) (cnext_mem_zip hw') he
   simpa using congrArg Prod.fst this
 
-/-! ### Lemma 5 -/
+/-! ### Lemma 4 -/
 
 /-- The first listed agent with an envy edge into `j`. -/
 def firstEnvier (R : Ranking A G) (agents : List A) (r : A → Nat) (j : A) : Option A :=
@@ -487,7 +488,7 @@ def shift (R : Ranking A G) (r : A → Nat) (x : A) (js : List A) : A → Nat :=
       | none => r i
     | none => r i
 
-/-! #### Helper lemmas for Lemma 5 -/
+/-! #### Helper lemmas for Lemma 4 -/
 
 /-- Every element of a list other than its last one is the first component of a consecutive pair. -/
 theorem exists_zip_fst : ∀ {l : List A} {j : A}, j ∈ l → l.getLast? ≠ some j → ∃ p ∈ l.zip l.tail, p.1 = j
@@ -563,7 +564,7 @@ theorem shift_of_not_mem {i : A} (hix : i ≠ x) (hi : i ∉ js) : shift R r x j
 
 end shift
 
-/-- **Lemma 5 (augmenting path).** Let `x` hold its top good while `b x` and `c x` are in the pool, and walk
+/-- **Lemma 4 (augmenting path).** Let `x` hold its top good while `b x` and `c x` are in the pool, and walk
 backwards from `x`, each time to the first agent with an edge into the current one. If an agent repeats, the agents
 from its first occurrence on form an exchange cycle of envy edges. Otherwise the walk stops at a source, and
 shifting along it gives a valid partial allocation in which the agents of the walk have higher ranks and every

@@ -11,11 +11,11 @@ This file follows Section 6 of `paper/k3-short/main.tex`.
 leaves with nothing or with its favorite remaining good (`findPeel`); one remaining agent takes everything. If nobody
 can be peeled, `core` runs on the remaining agents and goods with the ranking `rankingOf`: the draft of Lemma 2 in
 the order of `agents`, then `loop`, which repeats `step`:
-1. if (NC) fails for some `x`, apply Lemma 5 to the first such `x` (shift along the augmenting path, or rotate the
+1. if (NC) fails for some `x`, apply Lemma 4 to the first such `x` (shift along the augmenting path, or rotate the
    envy cycle it meets);
 2. otherwise, if some source can absorb the pool, or every agent holds its pair, stop with the first such agent;
 3. otherwise rotate the exchange cycle of Theorem 3.
-When the loop stops at `o`, the output is the completion of `o` (Definition 3).
+When the loop stops at `o`, the output is the completion of `o` (Definition 4).
 
 **Results.**
 - `loop_spec`: from a valid partial allocation, the loop stops within `4n + 1` steps at a valid partial allocation
