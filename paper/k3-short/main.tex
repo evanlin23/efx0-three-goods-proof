@@ -86,9 +86,11 @@ worth less than $b_i$ and $c_i$ together. Section~\ref{sec:states} introduces pa
 holds nothing, one of its three goods, or its pair $\{b_i,c_i\}$, and the goods that nobody holds form a pool. The
 algorithm ends by giving the pool to agents that nobody envies, the sources of the envy graph
 (Section~\ref{sec:finish}). This is safe unless some agent $x$ holds its top good $a_x$ and would find both $b_x$ and
-$c_x$ in the bundle that receives the pool. Section~\ref{sec:improve} shows that in this case there is an augmenting
-path or a cycle in the envy graph, extended by one more kind of edge, and that shifting goods along it raises the rank
-of every agent on it. Section~\ref{sec:algo} states the algorithm and bounds the number of such steps by $4n$, and
+$c_x$ in the bundle that receives the pool. Section~\ref{sec:improve} shows how to improve the allocation in that
+case. If $b_x$ and $c_x$ are both in the pool, an augmenting path in the envy graph gives $x$ its pair
+(Lemma~\ref{lem:chain}). Otherwise, if not every agent holds its pair and no source can absorb the pool, there is an
+exchange cycle in the envy graph extended by one more kind of edge (Theorem~\ref{thm:improve}). Shifting goods along the path or the cycle raises the
+rank of every agent on it. Section~\ref{sec:algo} states the algorithm and bounds the number of such steps by $4n$, and
 Section~\ref{sec:concl} describes the Lean formalization.
 
 \section{Peeling and the Core Case}\label{sec:peel}
@@ -235,8 +237,8 @@ envy edge, let $j_{t+1}$ be the first agent with an envy edge $j_{t+1}\to j_t$.
 \begin{proof}
 Agent $x$ holds its top good, so it prefers nothing and has no outgoing edge. Hence $j_t\ne x$ for $t\ge1$.
 
-Suppose that $j_s=j_t$ with $s<t$ is the first repeat. Then $j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is
-a cycle of envy edges between distinct agents, of length at least two since nobody prefers its own good. After the
+Suppose that $j_s=j_t$ with $s<t$ is the first repeat. Every step of the walk follows an envy edge, so
+$j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is a cycle of envy edges between distinct agents, of length at least two since nobody prefers its own good. After the
 rotation every agent of the cycle holds a good it prefers, so its rank rises. Let $g$ be preferred in $Y$, held alone
 by $j$. If $j$ is off the cycle, it keeps $g$. If $j$ is on the cycle, the agent of the cycle that points to $j$ now
 holds $g$ alone. Lemma~\ref{lem:stay} gives validity.
@@ -253,8 +255,9 @@ are distinct. \emph{Rotating} it gives each $w_t$ the good $y_{t+1}$ (indices mo
 $h_t$ if $w_t\to w_{t+1}$ is a pair edge.
 \end{definition}
 
-Without pair edges, rotating is the envy-cycle elimination of~\cite{LiptonMMS04}, as in the first case of
-Lemma~\ref{lem:chain}.
+An exchange cycle without pair edges has no labels, so the condition on labels holds trivially, and rotating it is
+the envy-cycle elimination of~\cite{LiptonMMS04}. The cycle in the first case of Lemma~\ref{lem:chain} is of this
+kind.
 
 \begin{lemma}[rotation]\label{lem:ring}
 Rotating an exchange cycle of a valid $Y$ gives a valid partial allocation in which every agent of the cycle has a
@@ -304,7 +307,9 @@ ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
 For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
 $O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, an agent's favorite
 remaining good and its peeling test take constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
-prefers at most three goods, so the envy graph has at most $3n$ edges. Under (NC), $x$ gives a pair edge into $o$
+prefers at most three goods, so the envy graph has at most $3n$ edges. Each iteration records, in one pass over the
+agents and one over the goods, the holder of every good, which gives the pool, and the first agent that prefers each
+good, which gives the envy edges into every agent and the sources. Under (NC), $x$ gives a pair edge into $o$
 exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
 edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
 iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
@@ -342,7 +347,8 @@ $H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4
 \caption{The example of Section~\ref{sec:algo}. Solid edges are envy edges, labeled with the good that the tail
 prefers. The dashed edge is a pair edge, labeled with its pool good. In (a), $o$ is the only source and
 $H_o=\{g_2\}$, so $o$ cannot absorb the pool. Rotating the exchange cycle $x\to o\to x$ gives (b), which has no
-edges. The completion of the source $z$ then gives $g_3$ to $z$.}
+edges. Both $z$ and $o$ are then sources, with $H_z=H_o=\emptyset$, and the completion of $z$, the first of them,
+gives $g_3$ to $z$.}
 \label{fig:example}
 \end{figure}
 
@@ -350,8 +356,8 @@ edges. The completion of the source $z$ then gives $g_3$ to $z$.}
 
 The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here. The formalization
 follows the sections of this paper and also covers the bound of $4n$ exchanges, real values, and the running time of
-an implementation of the algorithm, at most $1130(n+1)(n+m+1)$ counted operations. Each numbered result is one Lean
-theorem.
+an implementation of the algorithm, at most $1130(n+1)(n+m+1)$ counted operations. Each numbered result is
+covered by the Lean theorems listed below.
 \begin{center}\small
 \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
 \toprule
@@ -372,7 +378,8 @@ Does every instance in which each agent positively values at most four goods hav
 EFX, Viswanathan and Mehta~\cite{ViswanathanM24} announce a positive answer.
 
 \paragraph{Acknowledgments.} The proofs, Lean formalization and text were developed with the assistance of AI coding
-agents (Claude Code).
+agents (Claude Code). Besides the Lean check of Section~\ref{sec:concl}, a separate implementation of the algorithm,
+written from this text, found its output EFX$_0$ on 40{,}000 test instances~\cite{Repo}.
 
 \bibliographystyle{splncs04}
 \bibliography{refs}
