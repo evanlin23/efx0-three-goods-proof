@@ -6,7 +6,7 @@ from that text, with every invariant the text claims asserted along the way:
   - Theorem 3: when no source can absorb (under (NC), U != N), the cycle exists and is an exchange cycle;
   - the output is EFX0 by the raw definition (exact integer arithmetic); it also has at most one bundle of more
     than two goods, a fact the proof of Theorem 2 uses.
-It checks the small example of Section 6 and runs random instances with at most three relevant goods per agent,
+It checks the small example of Appendix A and runs random instances with at most three relevant goods per agent,
 including ties, unbalanced agents and goods nobody values.  Exit status 0 iff every check passes.
     python3 paper/k3-short/examples/check_short.py [RUNS]"""
 import random, sys, collections
@@ -152,7 +152,7 @@ def solve(n, m, v):
 
 def main():
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
-    # the example of Section 6: z, x, o = agents 0, 1, 2; goods g0..g4; values 4, 3, 2; nobody values g3
+    # the example of Appendix A: z, x, o = agents 0, 1, 2; goods g0..g4; values 4, 3, 2; nobody values g3
     v = [[0] * 5 for _ in range(3)]
     for i, (A_, B_, C_) in enumerate([(4, 0, 1), (0, 1, 2), (0, 4, 1)]):
         v[i][A_], v[i][B_], v[i][C_] = 4, 3, 2
@@ -169,7 +169,7 @@ def main():
         sizes = sorted((sum(1 for g in range(m) if X[g] == i) for i in range(n)), reverse=True)
         assert len(sizes) < 2 or sizes[1] <= 2, ('shape', v, X)
         worst = max(worst, ex)
-    print('example of Section 6: output as stated in the paper, after one exchange')
+    print('example of Appendix A: output as stated in the paper, after one exchange')
     print('random instances:', runs, 'all EFX0; most exchanges in a run:', worst)
     # the six-agent instance of the earlier version (paper/k3-simple, Appendix B): every improving exchange cycle
     # there has two pair edges; agents x1, x1', x2, x2', o1, o2 = 0..5, goods g0..g9, values 4, 3, 2

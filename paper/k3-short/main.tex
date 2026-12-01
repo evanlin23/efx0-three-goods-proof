@@ -182,7 +182,7 @@ Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$
 $h\in P$ gives a \emph{pair edge} $x\to o$ with \emph{label} $h$.
 \end{definition}
 
-So $x$ would trade its top good for $o$'s good plus the pool good $h$. Pair edges end at sources by definition. Figure~\ref{fig:example} shows a pair edge in the example of Section~\ref{sec:algo}.
+So $x$ would trade its top good for $o$'s good plus the pool good $h$. Pair edges end at sources by definition. Figure~\ref{fig:example} in Appendix~\ref{app:example} shows a pair edge.
 
 \begin{definition}[absorbing the pool]
 For a source $o$, let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing).
@@ -218,8 +218,8 @@ If $U=N$, only the first case occurs. \qed
 
 \section{Exchanges}\label{sec:improve}
 
-The algorithm improves a valid partial allocation in two ways. If (NC) fails, an augmenting path gives the agent
-$x$ its pair. Once (NC) holds, an exchange cycle along envy edges and pair edges raises the ranks.
+If (NC) fails, an augmenting path gives $x$ its pair (Lemma~\ref{lem:chain}). Once (NC) holds, an exchange cycle
+along envy edges and pair edges raises the ranks (Theorem~\ref{thm:improve}).
 
 \begin{lemma}[augmenting path]\label{lem:chain}
 Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
@@ -255,9 +255,8 @@ are distinct. \emph{Rotating} it gives each $w_t$ the good $y_{t+1}$ (indices mo
 $h_t$ if $w_t\to w_{t+1}$ is a pair edge.
 \end{definition}
 
-An exchange cycle without pair edges has no labels, so the condition on labels holds trivially, and rotating it is
-the envy-cycle elimination of~\cite{LiptonMMS04}. The cycle in the first case of Lemma~\ref{lem:chain} is of this
-kind.
+Without pair edges the condition on labels is empty, and rotating is the envy-cycle elimination
+of~\cite{LiptonMMS04}, as in the first case of Lemma~\ref{lem:chain}.
 
 \begin{lemma}[rotation]\label{lem:ring}
 Rotating an exchange cycle of a valid $Y$ gives a valid partial allocation in which every agent of the cycle has a
@@ -316,7 +315,32 @@ iterations the total is $O(n(n+m))$. Every decision compares sums of at most two
 \end{proof}
 
 
-\paragraph{Example.} Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
+Appendix~\ref{app:example} works through a small example.
+
+\section{Verification}\label{sec:concl}
+
+The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here, together with the bound
+of $4n$ exchanges, real values, and the running time of an implementation, at most $1130(n+1)(n+m+1)$ counted
+operations. Appendix~\ref{app:lean} lists the Lean theorems for each numbered result.
+
+\section{Open Problem}\label{sec:open}
+
+Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation?
+Viswanathan and Mehta~\cite{ViswanathanM24} state a positive answer for EFX in an extended abstract. As explained in
+Section~\ref{sec:intro}, a result for EFX does not settle the question for \efxz{}.
+
+\paragraph{Acknowledgments.} The proofs, Lean formalization and text were developed with AI coding agents (Claude
+Code). An implementation of the algorithm written from this text found its output EFX$_0$ on 40{,}000 test
+instances~\cite{Repo}.
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+\appendix
+
+\section{An Example}\label{app:example}
+
+We run the algorithm of Section~\ref{sec:algo} on three agents. Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
 $g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft gives $z$, $x$, $o$ the goods $g_4$,
 $g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
 Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
@@ -324,7 +348,7 @@ bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycl
 $\{g_1,g_2\}$ and $o$ the good $g_0$ (Figure~\ref{fig:example}). Now nobody envies anybody, the sources are $z$ and $o$ with
 $H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
 
-\begin{figure}[!ht]
+\begin{figure}[ht]
 \centering
 \begin{tikzpicture}[>=stealth, ag/.style={draw, rounded corners, minimum width=15mm, minimum height=8mm, align=center,
     font=\small}, lab/.style={font=\footnotesize, inner sep=2pt}]
@@ -344,7 +368,7 @@ $H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4
     \node[font=\small] at (1.6,-2.1) {pool $\{g_3\}$};
   \end{scope}
 \end{tikzpicture}
-\caption{The example of Section~\ref{sec:algo}. Solid edges are envy edges, labeled with the good that the tail
+\caption{The example of Appendix~\ref{app:example}. Solid edges are envy edges, labeled with the good that the tail
 prefers. The dashed edge is a pair edge, labeled with its pool good. In (a), $o$ is the only source and
 $H_o=\{g_2\}$, so $o$ cannot absorb the pool. Rotating the exchange cycle $x\to o\to x$ gives (b), which has no
 edges. Both $z$ and $o$ are then sources, with $H_z=H_o=\emptyset$, and the completion of $z$, the first of them,
@@ -352,12 +376,9 @@ gives $g_3$ to $z$.}
 \label{fig:example}
 \end{figure}
 
-\section{Verification}\label{sec:concl}
+\section{Lean Theorems}\label{app:lean}
 
-The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here. The formalization
-follows the sections of this paper and also covers the bound of $4n$ exchanges, real values, and the running time of
-an implementation of the algorithm, at most $1130(n+1)(n+m+1)$ counted operations. Each numbered result is
-covered by the Lean theorems listed below.
+The Lean theorems of~\cite{Repo} that cover the results of this paper.
 \begin{center}\small
 \begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
 \toprule
@@ -369,21 +390,9 @@ Lemma~\ref{lem:chain}, Lemma~\ref{lem:ring} & \texttt{augmentingPath}, \texttt{r
 Theorem~\ref{thm:improve} & \texttt{improvement} \\
 Theorem~\ref{thm:main} & \texttt{main}, \texttt{running\_time} \\
 Theorem~\ref{thm:main}, real values & \texttt{main\_ordered}, \texttt{running\_time\_ordered} \\
-the example of Section~\ref{sec:algo} & \texttt{example\_output} \\
+the example of Appendix~\ref{app:example} & \texttt{example\_output} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section{Open Problem}\label{sec:open}
-
-Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation?
-Viswanathan and Mehta~\cite{ViswanathanM24} state a positive answer for EFX in an extended abstract. As explained in
-Section~\ref{sec:intro}, a result for EFX does not settle the question for \efxz{}.
-
-\paragraph{Acknowledgments.} The proofs, Lean formalization and text were developed with the assistance of AI coding
-agents (Claude Code). Besides the Lean check of Section~\ref{sec:concl}, a separate implementation of the algorithm,
-written from this text, found its output EFX$_0$ on 40{,}000 test instances~\cite{Repo}.
-
-\bibliographystyle{splncs04}
-\bibliography{refs}
 \end{document}

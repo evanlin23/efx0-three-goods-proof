@@ -46,7 +46,7 @@ CI runs it on every push and pull request.
 | The algorithm (Section 6) | `EFX.run`, `EFX.core`, `EFX.step`, `EFX.loop`, `EFX.algorithm` | `EFX/Algorithm.lean` |
 | Theorem 1 (existence, the algorithm) | `EFX.main`, `EFX.efx0_exists` (model), `EFX.run_correct` (lists) | `EFX/Algorithm.lean` |
 | At most `4n` exchanges | `EFX.coreExchanges_le` | `EFX/Algorithm.lean` |
-| The example of Section 6 | `EFX.example_output` (computed by the kernel) | `EFX/Algorithm.lean` |
+| The example of Appendix A | `EFX.example_output` (computed by the kernel) | `EFX/Algorithm.lean` |
 | Theorem 1 for real values | `EFX.main_ordered`: the algorithm run directly on the values (`EFX.algorithmO`) is EFX₀ | `EFX/Real.lean` (the algorithm: `EFX/Ordered.lean`) |
 | The algorithm makes the same decisions on real values as on natural-number values with the same comparisons | `EFX.algorithmO_eq` | `EFX/Ordered.lean` |
 | Running time `O(n(n + m))` (Theorem 1, Section 6) | `EFX.running_time` (natural-number values) and `EFX.running_time_ordered` (real values): a counted program returns the algorithm's allocation after at most `1130 (n + 1)(n + m + 1)` counted operations | `EFX/CostRun.lean` (the core: `EFX/CostCore.lean`) |

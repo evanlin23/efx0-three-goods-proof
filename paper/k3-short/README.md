@@ -41,7 +41,7 @@ The case of four goods per agent appears only as an open problem.
       python3 paper/k3-short/examples/check_short.py 20000
 
   It checks EFX₀ by the raw definition in exact arithmetic on:
-  - the example of §6;
+  - the example of Appendix A;
   - the six-agent example of the longer version, whose output it reproduces;
   - 20,000 random instances;
   - 20,000 core instances with heavy contention.

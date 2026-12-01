@@ -1,4 +1,4 @@
-example of Section 6: output as stated in the paper, after one exchange
+example of Appendix A: output as stated in the paper, after one exchange
 random instances: 20000 all EFX0; most exchanges in a run: 3
 six-agent example: one exchange cycle with two pair edges, then the output of the earlier version
 core instances: 20000 all EFX0; exchanges per run: {0: 14023, 1: 4783, 2: 1090, 3: 103, 4: 1}

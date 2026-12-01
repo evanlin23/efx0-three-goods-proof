@@ -27,7 +27,7 @@ When the loop stops at `o`, the output is the completion of `o` (Definition 4).
 - `algorithm`, `main` (**Theorem 1**, the model of `EFX/Model.lean`): for every instance with `n ≥ 1` agents in
   which every agent positively values at most three goods, `algorithm I hn` is EFX₀ (`Inst.EFX0`; an allocation of
   the model gives every good to an agent, so it is complete). `efx0_exists`: such an allocation exists.
-- `example_output`: the example of Section 6.
+- `example_output`: the example of Appendix A.
 -/
 
 set_option autoImplicit false
@@ -349,9 +349,9 @@ theorem main (I : Inst) (hn : 0 < I.n) (h : ∀ i, numRelevant I i ≤ 3) : I.EF
 theorem efx0_exists (I : Inst) (hn : 0 < I.n) (h : ∀ i, numRelevant I i ≤ 3) : ∃ X : I.Alloc, I.EFX0 X :=
   ⟨algorithm I hn, main I hn h⟩
 
-/-! ### The example of Section 6 -/
+/-! ### The example of Appendix A -/
 
-/-- The example of Section 6: agents `z, x, o = 0, 1, 2`, goods `g₀, …, g₄`; `z` ranks `g₄ ≻ g₀ ≻ g₁`, `x` ranks
+/-- The example of Appendix A: agents `z, x, o = 0, 1, 2`, goods `g₀, …, g₄`; `z` ranks `g₄ ≻ g₀ ≻ g₁`, `x` ranks
 `g₀ ≻ g₁ ≻ g₂`, `o` ranks `g₀ ≻ g₄ ≻ g₁`, with values `4, 3, 2`; nobody values `g₃`. -/
 def exampleInstance : Inst where
   n := 3
@@ -363,7 +363,7 @@ def exampleInstance : Inst where
     | 2, 0 => 4 | 2, 4 => 3 | 2, 1 => 2
     | _, _ => 0
 
-/-- **The example of Section 6**, computed by the kernel: the output is `A_z = {g₄, g₃}`, `A_x = {g₁, g₂}`,
+/-- **The example of Appendix A**, computed by the kernel: the output is `A_z = {g₄, g₃}`, `A_x = {g₁, g₂}`,
 `A_o = {g₀}`, i.e. goods `g₀, …, g₄` go to agents `o, x, x, z, z`. -/
 theorem example_output :
     (List.finRange 5).map (fun g => (algorithm exampleInstance (by decide) g).val) = [2, 1, 1, 0, 0] := by
