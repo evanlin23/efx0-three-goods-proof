@@ -1,0 +1,14 @@
+% Appendix A: the worked example.
+% Owner: Peter.
+
+\section{An Example}\label{app:example}
+
+We run the algorithm of Section~\ref{sec:algo} on three agents. Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
+$g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft gives $z$, $x$, $o$ the goods $g_4$,
+$g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
+Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
+bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
+$\{g_1,g_2\}$ and $o$ the good $g_0$ (Figure~\ref{fig:example}). Now nobody envies anybody, the sources are $z$ and $o$ with
+$H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
+
+\input{figures/example}

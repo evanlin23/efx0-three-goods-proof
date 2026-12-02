@@ -1,11 +1,9 @@
 %% ---------------------------------------------------------------------------------------------------------------------
-%% How this paper is split (one file per person, so edits in Overleaf do not collide):
-%%   evan-intro.tex              abstract, Section 1
-%%   gerald-model.tex            Sections 2-4
-%%   peter-algorithm.tex         Sections 5-6
-%%   evan-closing.tex            Sections 7-8, acknowledgments
-%%   peter-appendix-example.tex  Appendix A (example, Figure 1)
-%%   evan-appendix-lean.tex      Appendix B (Lean theorems)
+%% How this paper is split (one file per section; the owner of each is named here and at the top of the file):
+%%   Evan    sections/00-abstract, 01-introduction, 07-verification, 08-open-problem, acknowledgments;
+%%           appendix/b-lean-theorems
+%%   Gerald  sections/02-peeling, 03-partial-allocations, 04-giving-out-the-pool
+%%   Peter   sections/05-exchanges, 06-algorithm; appendix/a-example; figures/example
 %% Page budget: everything before the references must end on page 8; references and appendices may go over.
 %%
 %% Agreed notation and terms (owner: Gerald; change only after telling everyone):
@@ -45,17 +43,23 @@
 \institute{University of Illinois Urbana-Champaign}
 \maketitle
 
-\input{evan-intro}
-\input{gerald-model}
-\input{peter-algorithm}
-\input{evan-closing}
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-peeling}
+\input{sections/03-partial-allocations}
+\input{sections/04-giving-out-the-pool}
+\input{sections/05-exchanges}
+\input{sections/06-algorithm}
+\input{sections/07-verification}
+\input{sections/08-open-problem}
+\input{sections/acknowledgments}
 
 \bibliographystyle{splncs04}
 \bibliography{refs}
 
 \appendix
 
-\input{peter-appendix-example}
-\input{evan-appendix-lean}
+\input{appendix/a-example}
+\input{appendix/b-lean-theorems}
 
 \end{document}

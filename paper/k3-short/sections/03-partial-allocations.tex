@@ -1,0 +1,45 @@
+% Section 3: Definitions 1-2, Lemma 2 (draft), Lemma 3 (monotonicity).
+% Owner: Gerald.
+
+\section{Partial Allocations and the Envy Graph}\label{sec:states}
+
+\begin{definition}[partial allocations]
+A \emph{partial allocation} $Y$ gives every agent $i$ a holding $Y_i$, which is one of $\emptyset$, $\{c_i\}$,
+$\{b_i\}$, $\{a_i\}$, $\{b_i,c_i\}$, of \emph{rank} $0,1,2,3,4$ respectively, with disjoint holdings. The
+\emph{pool} $P$ is the set of goods held by nobody, and $U$ is the set of agents that hold their pair $\{b_i,c_i\}$.
+The \emph{potential} $\Phi(Y)$ is the sum of all ranks, an integer in $[0,4n]$.
+\end{definition}
+
+Since $v_i(a_i)\ge v_i(b_i)\ge v_i(c_i)$ and $v_i(a_i)<v_i(b_i)+v_i(c_i)$, a holding of higher rank is never worth
+less to its holder, however ties are broken.
+
+\begin{definition}[envy graph]
+An agent $i\notin U$ \emph{prefers} a good $g\in R_i$ if $\{g\}$ has a higher rank for $i$ than $Y_i$. The
+\emph{envy graph} of $Y$ has an edge $i\to j$ whenever $j$ holds a single good that $i$ prefers. A \emph{source} is
+an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ is \emph{valid} if every good that some
+agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
+\end{definition}
+
+This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Validity lets us give away
+the pool at the end. Since nobody prefers a good of the pool or of a pair, a bundle that receives pool
+goods contains no good that anybody prefers (see the proof of Theorem~\ref{thm:sound}). Chaudhury et al.~\cite{ChaudhuryKMS21} use a
+similar idea, a set of unallocated goods that no agent envies. A source holds nothing or a single good that nobody
+prefers. In a valid allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
+
+\begin{lemma}[draft]\label{lem:draft}
+If the agents, in any order, each take the highest-ranked of $a_i,b_i,c_i$ not yet taken (or nothing), the result is
+valid with $U=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+If $i$ prefers $g$, then $g$ was taken before $i$'s turn, as the whole holding of an earlier agent. \qed
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{lem:stay}
+Let $Y$ be valid, and $Y'$ a partial allocation in which every rank is at least the rank in $Y$ and every good
+preferred in $Y$ is held alone. Then $Y'$ is valid.
+\end{lemma}
+
+\begin{proof}
+A good preferred by $i$ in $Y'$ is ranked by $i$ above $Y'_i$, hence above $Y_i$, so $i$ preferred it in $Y$. \qed
+\end{proof}

@@ -1,0 +1,28 @@
+% Section 2: Lemma 1 (peeling), the peeling rule, the core case.
+% Owner: Gerald.
+
+\section{Peeling and the Core Case}\label{sec:peel}
+
+Goods and agents are numbered, and ties are broken by these numbers.
+
+\begin{lemma}[peeling]\label{lem:peel}
+In any instance with agents $N$ and goods $M$, let $i\in N$ and $P\subseteq M$ with $|P|\le1$ and $v_i(P)\ge v_i(M\setminus P)$. If the instance with agents
+$N\setminus\{i\}$ and goods $M\setminus P$ has an \efxz{} allocation $Z$, then $Z$ together with $A_i=P$ is \efxz{}.
+\end{lemma}
+
+\begin{proof}
+Agent $i$ values every bundle $Z_j$ at most $v_i(M\setminus P)\le v_i(P)$. For another agent, removing the at most
+one good of $P$ leaves nothing, and the bundles of $Z$ are \efxz{} among themselves. \qed
+\end{proof}
+
+We \emph{peel} while at least two agents remain. Let $G$ be the set of remaining goods. If some remaining agent $i$
+values no good of $G$, it leaves with $P=\emptyset$. If its favorite good $p\in G$ satisfies
+$v_i(G\setminus\{p\})\le v_i(p)$, it leaves with $P=\{p\}$. When only one agent remains, it takes $G$. An agent that
+values at most two goods of $G$ can always be peeled, and this settles the case $k\le2$. If nobody can be peeled, then
+every remaining agent $i$ has $v_i(p)>0$ and $v_i(G\setminus\{p\})>v_i(p)$, so $G\setminus\{p\}$ contains at least
+two goods that $i$ values. Hence $i$ values exactly three remaining goods $a_i,b_i,c_i$, with
+\[
+  v_i(a_i)\ \ge\ v_i(b_i)\ \ge\ v_i(c_i)\ >\ 0\qquad\text{and}\qquad v_i(a_i)\ <\ v_i(b_i)+v_i(c_i).
+\]
+From now on we assume this \emph{core case}, possibly with goods that nobody values. We write
+$a_i\succ_i b_i\succ_i c_i$, breaking ties of value by index.

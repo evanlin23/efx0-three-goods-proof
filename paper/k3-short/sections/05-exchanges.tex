@@ -1,5 +1,5 @@
-% peter-algorithm.tex: Sections 5-6: exchanges (Lemma 4, Definition 5, Lemma 5, Theorem 3) and the algorithm with the running time (Theorem 1).
-% Owner: Peter. Included by main.tex; do not add \documentclass or packages here.
+% Section 5: Lemma 4 (augmenting path), Definition 5, Lemma 5 (rotation), Theorem 3 (improvement).
+% Owner: Peter.
 
 \section{Exchanges}\label{sec:improve}
 
@@ -69,35 +69,3 @@ such edge). A source $o_i$ has the chosen pair edge, whose tail holds its top go
 from any agent outside $U$ must repeat an agent, and this gives a cycle. Each of its agents holds a single good, and
 its pair-edge labels are distinct, so it is an exchange cycle. \qed
 \end{proof}
-
-\section{The Algorithm}\label{sec:algo}
-
-\noindent\emph{Algorithm.} Peel (Section~\ref{sec:peel}). If one agent remains, it takes the remaining goods.
-Otherwise run the draft of Lemma~\ref{lem:draft} in index order, and repeat the following.
-\begin{enumerate}
-\item If (NC) fails for some $x$, apply Lemma~\ref{lem:chain} to the first such $x$, rotating the envy cycle if it
-  meets one.
-\item Otherwise, if $U=N$ or some source can absorb the pool, output the completion (of the first such source) and
-  stop.
-\item Otherwise, rotate the exchange cycle of Theorem~\ref{thm:improve}.
-\end{enumerate}
-
-\begin{proof}[of Theorem~\ref{thm:main}]
-Peeling is correct by Lemma~\ref{lem:peel}, applied in each round to the agents and goods that remain. In the core case the draft is valid. Each
-exchange keeps validity and raises $\Phi$ by at least one (Lemmas~\ref{lem:chain} and~\ref{lem:ring}). Since
-$\Phi\le4n$, there are at most $4n$ exchanges. By Theorem~\ref{thm:improve}, step~3 always finds a cycle, so the loop
-ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
-
-For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
-$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, an agent's favorite
-remaining good and its peeling test take constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
-prefers at most three goods, so the envy graph has at most $3n$ edges. Each iteration records, in one pass over the
-agents and one over the goods, the holder of every good, which gives the pool, and the first agent that prefers each
-good, which gives the envy edges into every agent and the sources. Under (NC), $x$ gives a pair edge into $o$
-exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
-edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
-iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
-\end{proof}
-
-
-Appendix~\ref{app:example} works through a small example.
