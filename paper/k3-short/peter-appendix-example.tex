@@ -1,0 +1,40 @@
+% peter-appendix-example.tex: Appendix A: the worked example and Figure 1.
+% Owner: Peter. Included by main.tex; do not add \documentclass or packages here.
+
+\section{An Example}\label{app:example}
+
+We run the algorithm of Section~\ref{sec:algo} on three agents. Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
+$g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft gives $z$, $x$, $o$ the goods $g_4$,
+$g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
+Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
+bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
+$\{g_1,g_2\}$ and $o$ the good $g_0$ (Figure~\ref{fig:example}). Now nobody envies anybody, the sources are $z$ and $o$ with
+$H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, ag/.style={draw, rounded corners, minimum width=15mm, minimum height=8mm, align=center,
+    font=\small}, lab/.style={font=\footnotesize, inner sep=2pt}]
+  \node[font=\small] at (1.6,2.0) {(a) after the draft};
+  \node[ag] (o) at (0,0) {$o$\\$\{g_1\}$};
+  \node[ag] (z) at (3.4,1.0) {$z$\\$\{g_4\}$};
+  \node[ag] (x) at (3.4,-1.0) {$x$\\$\{g_0\}$};
+  \draw[->, thick] (o) -- node[lab, above, sloped] {$g_4$} (z);
+  \draw[->, thick] (o.east) to[bend left=12] node[lab, above, sloped] {$g_0$} (x.north west);
+  \draw[->, thick, dashed] (x.west) to[bend left=28] node[lab, below, sloped] {$g_2$} (o.south);
+  \node[font=\small] at (1.6,-2.1) {pool $\{g_2,g_3\}$};
+  \begin{scope}[xshift=6.4cm]
+    \node[font=\small] at (1.6,2.0) {(b) after the rotation};
+    \node[ag] (o2) at (0,0) {$o$\\$\{g_0\}$};
+    \node[ag] (z2) at (3.4,1.0) {$z$\\$\{g_4\}$};
+    \node[ag] (x2) at (3.4,-1.0) {$x$\\$\{g_1,g_2\}$};
+    \node[font=\small] at (1.6,-2.1) {pool $\{g_3\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The example of Appendix~\ref{app:example}. Solid edges are envy edges, labeled with the good that the tail
+prefers. The dashed edge is a pair edge, labeled with its pool good. In (a), $o$ is the only source and
+$H_o=\{g_2\}$, so $o$ cannot absorb the pool. Rotating the exchange cycle $x\to o\to x$ gives (b), which has no
+edges. Both $z$ and $o$ are then sources, with $H_z=H_o=\emptyset$, and the completion of $z$, the first of them,
+gives $g_3$ to $z$.}
+\label{fig:example}
+\end{figure}

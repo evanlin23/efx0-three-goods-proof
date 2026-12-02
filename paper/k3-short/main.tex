@@ -1,3 +1,28 @@
+%% ---------------------------------------------------------------------------------------------------------------------
+%% How this paper is split (one file per person, so edits in Overleaf do not collide):
+%%   evan-intro.tex              abstract, Section 1
+%%   gerald-model.tex            Sections 2-4
+%%   peter-algorithm.tex         Sections 5-6
+%%   evan-closing.tex            Sections 7-8, acknowledgments
+%%   peter-appendix-example.tex  Appendix A (example, Figure 1)
+%%   evan-appendix-lean.tex      Appendix B (Lean theorems)
+%% Page budget: everything before the references must end on page 8; references and appendices may go over.
+%%
+%% Agreed notation and terms (owner: Gerald; change only after telling everyone):
+%%   agents N (n of them), goods M (m of them), values v_i, allocation A = (A_1, ..., A_n), relevant goods R_i, k
+%%   core case: a_i > b_i > c_i, "pair" {b_i, c_i}
+%%   partial allocation Y, holding Y_i, rank 0-4, pool P, U (agents holding their pair), potential Phi
+%%   "prefers", envy graph, envy edge, source, S (sources), valid, (NC), pair edge, label, H_o, "can absorb",
+%%   completion, augmenting path, exchange cycle, rotating
+%% Fixed numbering and \label names (cited across files, in Appendix B and in the Lean repository's README):
+%%   Lemma 1 lem:peel, Lemma 2 lem:draft, Lemma 3 lem:stay, Lemma 4 lem:chain, Lemma 5 lem:ring,
+%%   Theorem 1 thm:main, Theorem 2 thm:sound, Theorem 3 thm:improve, Definitions 1-5,
+%%   sections sec:intro, sec:peel, sec:states, sec:finish, sec:improve, sec:algo, sec:concl, sec:open,
+%%   appendices app:example, app:lean, figure fig:example.
+%% Statements are machine-checked in Lean: rewording is free, but if a lemma or theorem says something different,
+%% tell Evan so the Lean theorem in Appendix B still matches.
+%% ---------------------------------------------------------------------------------------------------------------------
+
 \documentclass[runningheads,11pt]{llncs}
 
 \usepackage[T1]{fontenc}
@@ -20,379 +45,17 @@
 \institute{University of Illinois Urbana-Champaign}
 \maketitle
 
-\begin{abstract}
-Whether every instance with additive valuations has a complete EFX allocation is a well-known open problem in fair
-division. We study it by bounding the number of goods that each agent values. We show that if every agent positively
-values at most three goods, then a complete \efxz{} allocation exists and can be computed in $O(n(n+m))$ time for $n$
-agents and $m$ goods. \efxz{} is the version of EFX in which an envious agent may remove any good from the other
-bundle, including goods it values at zero. The algorithm maintains a partial allocation and rotates bundles along
-cycles of the envy graph until the unallocated goods can be given to agents that nobody envies. Whether complete
-\efxz{} allocations exist when every agent values at most four goods is open.
-\keywords{Fair division \and EFX \and Envy graph \and Indivisible goods}
-\end{abstract}
-
-\section{Introduction}\label{sec:intro}
-
-A set $N$ of $n$ agents shares a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation
-$v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge0$. An allocation $A=(A_1,\dots,A_n)$ gives each agent $i$ a bundle
-$A_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every good is given out. Agent $i$
-\emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$, and $A$ is \emph{envy-free} (EF) if nobody envies anybody. A complete
-EF allocation need not exist, for instance with two agents and one good, so one asks that envy disappear once a good
-is removed from the envied bundle. If removing \emph{some} good is enough, the allocation is EF1. Complete EF1
-allocations always exist, and both round robin~\cite{Caragiannis19} and envy-cycle elimination~\cite{LiptonMMS04}
-find one. If removing \emph{any}
-good is enough, the allocation is EFX. Caragiannis et al.~\cite{Caragiannis19}, who introduced EFX, ask this only for
-goods that the envious agent values positively. Plaut and Roughgarden~\cite{PlautR20} ask it for all goods. This
-stronger version is called \efxz{}~\cite{KyropoulouSV20}, and it is the one we prove. An allocation is \emph{\efxz{}}
-if
-\[
-  v_i(A_i)\ \ge\ v_i(A_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in A_j.
-\]
-Many existence results, such as those of~\cite{PlautR20,ChaudhuryGM20}, are stated for \efxz{} and call it EFX. The
-two versions agree when all values are positive.
-
-Whether complete EFX allocations always exist is one of the main open problems of discrete fair
-division~\cite{AmanatidisBFV22}. They are known to exist for two agents~\cite{PlautR20}, three
-agents~\cite{ChaudhuryGM20}, three types of agents~\cite{HVGNV25}, at most $n+3$ goods~\cite{Mahara21}, and four
-agents with at most nine goods~\cite{AlkassarFM26}.
-
-\paragraph{Relevant goods.} Let $R_i=\{g\in M\st v_i(g)>0\}$ be the set of goods that agent $i$ values, which we call
-its \emph{relevant} goods, and let $k=\max_i|R_i|$.
-
-Every instance has $k\le m$, so a proof of existence for every value of $k$ would settle the general problem. Bounding
-$k$ is dual to the \emph{graph} setting, which bounds the number of agents that value each good. There, \efxz{}
-allocations exist when each good is valued by at most two agents~\cite{ChristodoulouFKS23,AfshinmehrAMMS26}.
-
-The case $k\le2$ is easy. Let the agents leave one at a time, each with its favorite remaining good, and let the last
-agent take all goods that remain. An agent that values at most two goods values everything left after its turn at
-most as much as its own good, so the result is \efxz{} (Lemma~\ref{lem:peel}).
-
-With three relevant goods, a single bundle can contain two goods of an agent that holds the third. Suppose an agent
-values $a$, $b$, $c$ at $4$, $3$, $2$ and holds $a$. If $b$ and $c$ end up in one bundle with a third good, then
-removing the third good leaves $b$ and $c$, worth $5>4$. If the third good is worth $0$ to the agent, this bundle
-violates \efxz{} but not EFX. Such goods are common, since an agent that values only a few goods values most goods at
-$0$.
-For this reason, a result for EFX with at most four relevant goods per agent, stated in an extended
-abstract~\cite{ViswanathanM24}, does not imply ours. Several existence proofs~\cite{ChaudhuryGM20,Mahara21,HVGNV25} first reduce to instances in which all
-values are positive, a step that does not preserve $k$.
-
-\begin{theorem}\label{thm:main}
-If every agent positively values at most three goods, then a complete \efxz{} allocation exists, and one can be
-computed in $O(n(n+m))$ time.
-\end{theorem}
-
-\paragraph{Overview.} In Section~\ref{sec:peel}, agents that are easy to satisfy leave one at a time with at most
-one good each. Every remaining agent $i$ values exactly three goods $a_i\succ_i b_i\succ_i c_i$, and $a_i$ alone is
-worth less than $b_i$ and $c_i$ together. Section~\ref{sec:states} introduces partial allocations, in which each agent
-holds nothing, one of its three goods, or its pair $\{b_i,c_i\}$, and the goods that nobody holds form a pool. The
-algorithm ends by giving the pool to agents that nobody envies, the sources of the envy graph
-(Section~\ref{sec:finish}). This is safe unless some agent $x$ holds its top good $a_x$ and would find both $b_x$ and
-$c_x$ in the bundle that receives the pool. Section~\ref{sec:improve} shows how to improve the allocation in that
-case. If $b_x$ and $c_x$ are both in the pool, an augmenting path in the envy graph gives $x$ its pair
-(Lemma~\ref{lem:chain}). Otherwise, if not every agent holds its pair and no source can absorb the pool, there is an
-exchange cycle in the envy graph extended by one more kind of edge (Theorem~\ref{thm:improve}). Shifting goods along the path or the cycle raises the
-rank of every agent on it. Section~\ref{sec:algo} states the algorithm and bounds the number of such steps by $4n$, and
-Section~\ref{sec:concl} describes the Lean formalization.
-
-\section{Peeling and the Core Case}\label{sec:peel}
-
-Goods and agents are numbered, and ties are broken by these numbers.
-
-\begin{lemma}[peeling]\label{lem:peel}
-In any instance with agents $N$ and goods $M$, let $i\in N$ and $P\subseteq M$ with $|P|\le1$ and $v_i(P)\ge v_i(M\setminus P)$. If the instance with agents
-$N\setminus\{i\}$ and goods $M\setminus P$ has an \efxz{} allocation $Z$, then $Z$ together with $A_i=P$ is \efxz{}.
-\end{lemma}
-
-\begin{proof}
-Agent $i$ values every bundle $Z_j$ at most $v_i(M\setminus P)\le v_i(P)$. For another agent, removing the at most
-one good of $P$ leaves nothing, and the bundles of $Z$ are \efxz{} among themselves. \qed
-\end{proof}
-
-We \emph{peel} while at least two agents remain. Let $G$ be the set of remaining goods. If some remaining agent $i$
-values no good of $G$, it leaves with $P=\emptyset$. If its favorite good $p\in G$ satisfies
-$v_i(G\setminus\{p\})\le v_i(p)$, it leaves with $P=\{p\}$. When only one agent remains, it takes $G$. An agent that
-values at most two goods of $G$ can always be peeled, and this settles the case $k\le2$. If nobody can be peeled, then
-every remaining agent $i$ has $v_i(p)>0$ and $v_i(G\setminus\{p\})>v_i(p)$, so $G\setminus\{p\}$ contains at least
-two goods that $i$ values. Hence $i$ values exactly three remaining goods $a_i,b_i,c_i$, with
-\[
-  v_i(a_i)\ \ge\ v_i(b_i)\ \ge\ v_i(c_i)\ >\ 0\qquad\text{and}\qquad v_i(a_i)\ <\ v_i(b_i)+v_i(c_i).
-\]
-From now on we assume this \emph{core case}, possibly with goods that nobody values. We write
-$a_i\succ_i b_i\succ_i c_i$, breaking ties of value by index.
-
-\section{Partial Allocations and the Envy Graph}\label{sec:states}
-
-\begin{definition}[partial allocations]
-A \emph{partial allocation} $Y$ gives every agent $i$ a holding $Y_i$, which is one of $\emptyset$, $\{c_i\}$,
-$\{b_i\}$, $\{a_i\}$, $\{b_i,c_i\}$, of \emph{rank} $0,1,2,3,4$ respectively, with disjoint holdings. The
-\emph{pool} $P$ is the set of goods held by nobody, and $U$ is the set of agents that hold their pair $\{b_i,c_i\}$.
-The \emph{potential} $\Phi(Y)$ is the sum of all ranks, an integer in $[0,4n]$.
-\end{definition}
-
-Since $v_i(a_i)\ge v_i(b_i)\ge v_i(c_i)$ and $v_i(a_i)<v_i(b_i)+v_i(c_i)$, a holding of higher rank is never worth
-less to its holder, however ties are broken.
-
-\begin{definition}[envy graph]
-An agent $i\notin U$ \emph{prefers} a good $g\in R_i$ if $\{g\}$ has a higher rank for $i$ than $Y_i$. The
-\emph{envy graph} of $Y$ has an edge $i\to j$ whenever $j$ holds a single good that $i$ prefers. A \emph{source} is
-an agent outside $U$ with no incoming edge, and $S$ is the set of sources. $Y$ is \emph{valid} if every good that some
-agent prefers is the whole holding of some agent. Equivalently, nobody prefers a good of the pool or of a pair.
-\end{definition}
-
-This is the envy graph of~\cite{LiptonMMS04} for the preferences given by the ranks. Validity lets us give away
-the pool at the end. Since nobody prefers a good of the pool or of a pair, a bundle that receives pool
-goods contains no good that anybody prefers (see the proof of Theorem~\ref{thm:sound}). Chaudhury et al.~\cite{ChaudhuryKMS21} use a
-similar idea, a set of unallocated goods that no agent envies. A source holds nothing or a single good that nobody
-prefers. In a valid allocation, every agent outside $U\cup S$ holds a single good with an incoming edge.
-
-\begin{lemma}[draft]\label{lem:draft}
-If the agents, in any order, each take the highest-ranked of $a_i,b_i,c_i$ not yet taken (or nothing), the result is
-valid with $U=\emptyset$.
-\end{lemma}
-
-\begin{proof}
-If $i$ prefers $g$, then $g$ was taken before $i$'s turn, as the whole holding of an earlier agent. \qed
-\end{proof}
-
-\begin{lemma}[monotonicity]\label{lem:stay}
-Let $Y$ be valid, and $Y'$ a partial allocation in which every rank is at least the rank in $Y$ and every good
-preferred in $Y$ is held alone. Then $Y'$ is valid.
-\end{lemma}
-
-\begin{proof}
-A good preferred by $i$ in $Y'$ is ranked by $i$ above $Y'_i$, hence above $Y_i$, so $i$ preferred it in $Y$. \qed
-\end{proof}
-
-\section{Giving Out the Pool}\label{sec:finish}
-
-Giving the pool to a source $o$ can fail only if some agent $x$ holds its top good $a_x$ while $b_x$ and $c_x$ both end
-up in $o$'s bundle together with a third good. Since $o$ holds at most one good, this can happen in two ways. Either
-$b_x$ and $c_x$ are both in the pool, or one of them is $o$'s good and the other is in the pool. The first way is
-excluded by the following condition.
-
-\smallskip\noindent\textbf{(NC)} No agent $x$ with $Y_x=\{a_x\}$ has $b_x,c_x\in P$.\smallskip
-
-\noindent (NC) can fail, for instance right after the draft. If it fails for $x$, then $x$ can take its pair from the
-pool, which raises its rank, and Lemma~\ref{lem:chain} in Section~\ref{sec:improve} shows how to do this while keeping
-the allocation valid. So the algorithm gives out the pool only when (NC) holds. The second way is described by pair
-edges.
-
-\begin{definition}[pair edges]
-Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$ and $\{b_x,c_x\}=\{y_o,h\}$ for some
-$h\in P$ gives a \emph{pair edge} $x\to o$ with \emph{label} $h$.
-\end{definition}
-
-So $x$ would trade its top good for $o$'s good plus the pool good $h$. Pair edges end at sources by definition. Figure~\ref{fig:example} in Appendix~\ref{app:example} shows a pair edge.
-
-\begin{definition}[absorbing the pool]
-For a source $o$, let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing).
-Source $o$ \emph{can absorb} the pool if $|H_o|\le|S|-1$. Its \emph{completion} gives the goods of $H_o$ to distinct
-sources other than $o$, one each, and the rest of the pool to $o$. Everyone else keeps its holding.
-\end{definition}
-
-The goods of $H_o$ are the pool goods that $o$ must not receive, and the other $|S|-1$ sources can take one each.
-
-\begin{theorem}[completion]\label{thm:sound}
-Let $Y$ be valid and satisfy (NC), and let $o$ be a source that can absorb the pool. Then the completion $A$ is
-\efxz{}. If $U=N$, giving the pool to any agent is \efxz{}.
-\end{theorem}
-
-\begin{proof}
-A source other than $o$ holds at most one good and receives at most one more, a pair holder keeps its pair, and every
-other agent keeps one good. So only $A_o$ can have three or more goods. A preferred good $g$ is held alone by an
-agent with an incoming edge, which is not a source, so its bundle is still $\{g\}$. Hence every bundle of two or more
-goods contains no preferred good.
-
-Let $i\ne j$, $h\in A_j$ and $|A_j|\ge2$ (for $|A_j|\le1$ there is nothing to show), and put $T=A_j\cap R_i$. We
-show $v_i(A_j\setminus\{h\})\le v_i(Y_i)$, which is at most $v_i(A_i)$.
-\begin{itemize}
-\item If $i\in U$, then $T\subseteq\{a_i\}$ and $v_i(a_i)<v_i(b_i)+v_i(c_i)$.
-\item If $Y_i=\emptyset$, then $i$ prefers all of $R_i$, so $T=\emptyset$.
-\item If $Y_i=\{y\}$, then every good of $T$ ranks below $y$. If $|T|\le1$, we are done. If $|T|=2$, then $y=a_i$
-  and $T=\{b_i,c_i\}$. If $A_j=T$, removing $h$ leaves one good, worth at most $v_i(a_i)$. Otherwise $|A_j|\ge3$, so
-  $j=o$ and $b_i,c_i\in Y_o\cup P$. By (NC) one of them is $o$'s good and the other is a pool good $h'$, so $i\to o$
-  is a pair edge with label $h'\in H_o$. But the goods of $H_o$ are not in $A_o$, a contradiction.
-\end{itemize}
-If $U=N$, only the first case occurs. \qed
-\end{proof}
-
-\section{Exchanges}\label{sec:improve}
-
-If (NC) fails, an augmenting path gives $x$ its pair (Lemma~\ref{lem:chain}). Once (NC) holds, an exchange cycle
-along envy edges and pair edges raises the ranks (Theorem~\ref{thm:improve}).
-
-\begin{lemma}[augmenting path]\label{lem:chain}
-Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
-envy edge, let $j_{t+1}$ be the first agent with an envy edge $j_{t+1}\to j_t$.
-\begin{itemize}
-\item If an agent repeats, the agents from its first occurrence on form a cycle of envy edges. Rotating it, so that
-  each agent of the cycle takes the good of the agent it points to, gives a valid partial allocation in which the
-  agents of the cycle have higher ranks and every other agent has the same rank.
-\item Otherwise the walk stops at a source $j_k$ ($k\ge0$). Let $x$ take $\{b_x,c_x\}$ and each $j_t$,
-  $1\le t\le k$, take the good of $j_{t-1}$, with the old good of $j_k$, if any, returned to the pool. This gives a
-  valid partial allocation in which $x,j_1,\dots,j_k$ have higher ranks and every other agent has the same rank.
-\end{itemize}
-\end{lemma}
-
-\begin{proof}
-Agent $x$ holds its top good, so it prefers nothing and has no outgoing edge. Hence $j_t\ne x$ for $t\ge1$.
-
-Suppose that $j_s=j_t$ with $s<t$ is the first repeat. Every step of the walk follows an envy edge, so
-$j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is a cycle of envy edges between distinct agents, of length at least two since nobody prefers its own good. After the
-rotation every agent of the cycle holds a good it prefers, so its rank rises. Let $g$ be preferred in $Y$, held alone
-by $j$. If $j$ is off the cycle, it keeps $g$. If $j$ is on the cycle, the agent of the cycle that points to $j$ now
-holds $g$ alone. Lemma~\ref{lem:stay} gives validity.
-
-Otherwise $x$ goes from rank $3$ to $4$, and each $j_t$ receives a good it prefers. A preferred good is neither $b_x$
-nor $c_x$, which are in the pool. If it is held by $j_t$, then $t<k$ (nobody prefers the good of the source $j_k$),
-and $j_{t+1}$ now holds it alone. Lemma~\ref{lem:stay} gives validity. \qed
-\end{proof}
-
-\begin{definition}[exchange cycles]
-An \emph{exchange cycle} is a cycle $w_0\to w_1\to\dots\to w_{k-1}\to w_0$ ($k\ge2$) of distinct agents outside $U$,
-each holding a single good $y_t$, in which every edge is an envy edge or a pair edge, and the labels of the pair edges
-are distinct. \emph{Rotating} it gives each $w_t$ the good $y_{t+1}$ (indices modulo $k$), together with the label
-$h_t$ if $w_t\to w_{t+1}$ is a pair edge.
-\end{definition}
-
-Without pair edges the condition on labels is empty, and rotating is the envy-cycle elimination
-of~\cite{LiptonMMS04}, as in the first case of Lemma~\ref{lem:chain}.
-
-\begin{lemma}[rotation]\label{lem:ring}
-Rotating an exchange cycle of a valid $Y$ gives a valid partial allocation in which every agent of the cycle has a
-higher rank and every other agent has the same rank.
-\end{lemma}
-
-\begin{proof}
-Along an envy edge, $w_t$ receives a good it prefers. Along a pair edge, it goes from its top good to its pair. The
-labels are distinct pool goods, so the result is a partial allocation. Let $g$ be preferred in $Y$, held alone by $j$.
-If $j$ is off the cycle, it keeps $g$. If $j=w_{t+1}$, then $j$ has an incoming envy edge, so it is not a source. The
-edge into it is therefore an envy edge (pair edges end at sources), and $w_t$ now holds $g$ alone.
-Lemma~\ref{lem:stay} gives validity. \qed
-\end{proof}
-
-\begin{theorem}[improvement]\label{thm:improve}
-Let $Y$ be valid and satisfy (NC). If $U\ne N$ and no source can absorb the pool, $Y$ has an exchange cycle.
-\end{theorem}
-
-\begin{proof}
-A source holding nothing has $H_o=\emptyset$ and could absorb. So every source $o$ holds a good and has
-$|H_o|\ge|S|$. List the sources as $o_1,\dots,o_s$. For $i=1,\dots,s$ in turn, choose a pair edge into $o_i$ whose
-label $q_i$ differs from $q_1,\dots,q_{i-1}$. One exists because $o_i$ has at least $s$ labels. Now every agent
-$j\notin U$ has an incoming edge from an agent outside $U$. A non-source has an incoming envy edge (take the first
-such edge). A source $o_i$ has the chosen pair edge, whose tail holds its top good. Following incoming edges backwards
-from any agent outside $U$ must repeat an agent, and this gives a cycle. Each of its agents holds a single good, and
-its pair-edge labels are distinct, so it is an exchange cycle. \qed
-\end{proof}
-
-\section{The Algorithm}\label{sec:algo}
-
-\noindent\emph{Algorithm.} Peel (Section~\ref{sec:peel}). If one agent remains, it takes the remaining goods.
-Otherwise run the draft of Lemma~\ref{lem:draft} in index order, and repeat the following.
-\begin{enumerate}
-\item If (NC) fails for some $x$, apply Lemma~\ref{lem:chain} to the first such $x$, rotating the envy cycle if it
-  meets one.
-\item Otherwise, if $U=N$ or some source can absorb the pool, output the completion (of the first such source) and
-  stop.
-\item Otherwise, rotate the exchange cycle of Theorem~\ref{thm:improve}.
-\end{enumerate}
-
-\begin{proof}[of Theorem~\ref{thm:main}]
-Peeling is correct by Lemma~\ref{lem:peel}, applied in each round to the agents and goods that remain. In the core case the draft is valid. Each
-exchange keeps validity and raises $\Phi$ by at least one (Lemmas~\ref{lem:chain} and~\ref{lem:ring}). Since
-$\Phi\le4n$, there are at most $4n$ exchanges. By Theorem~\ref{thm:improve}, step~3 always finds a cycle, so the loop
-ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
-
-For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
-$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, an agent's favorite
-remaining good and its peeling test take constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
-prefers at most three goods, so the envy graph has at most $3n$ edges. Each iteration records, in one pass over the
-agents and one over the goods, the holder of every good, which gives the pool, and the first agent that prefers each
-good, which gives the envy edges into every agent and the sources. Under (NC), $x$ gives a pair edge into $o$
-exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
-edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
-iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
-\end{proof}
-
-
-Appendix~\ref{app:example} works through a small example.
-
-\section{Verification}\label{sec:concl}
-
-The results above are machine-checked in core Lean~4~\cite{Repo}, with the names used here, together with the bound
-of $4n$ exchanges, real values, and the running time of an implementation, at most $1130(n+1)(n+m+1)$ counted
-operations. Appendix~\ref{app:lean} lists the Lean theorems for each numbered result.
-
-\section{Open Problem}\label{sec:open}
-
-Does every instance in which each agent positively values at most four goods have a complete \efxz{} allocation?
-Viswanathan and Mehta~\cite{ViswanathanM24} state a positive answer for EFX in an extended abstract. As explained in
-Section~\ref{sec:intro}, a result for EFX does not settle the question for \efxz{}.
-
-\paragraph{Acknowledgments.} The proofs, Lean formalization and text were developed with AI coding agents (Claude
-Code). An implementation of the algorithm written from this text found its output EFX$_0$ on 40{,}000 test
-instances~\cite{Repo}.
+\input{evan-intro}
+\input{gerald-model}
+\input{peter-algorithm}
+\input{evan-closing}
 
 \bibliographystyle{splncs04}
 \bibliography{refs}
 
 \appendix
 
-\section{An Example}\label{app:example}
-
-We run the algorithm of Section~\ref{sec:algo} on three agents. Agents $z$, $x$, $o$ rank $g_4\succ g_0\succ g_1$, $g_0\succ g_1\succ g_2$ and
-$g_0\succ g_4\succ g_1$, with values $4,3,2$. Nobody values $g_3$. The draft gives $z$, $x$, $o$ the goods $g_4$,
-$g_0$, $g_1$, and the pool is $\{g_2,g_3\}$. The envy edges are $o\to x$ and $o\to z$, so $o$ is the only source.
-Agent $x$ has a pair edge $x\to o$ with label $g_2$, since if $o$ took the pool, $x$ would find $g_1$ and $g_2$ in a
-bundle with $g_3$, worth $5>4$. Thus $|H_o|=1>|S|-1$. Rotating the exchange cycle $x\to o\to x$ gives $x$ the pair
-$\{g_1,g_2\}$ and $o$ the good $g_0$ (Figure~\ref{fig:example}). Now nobody envies anybody, the sources are $z$ and $o$ with
-$H_z=H_o=\emptyset$, and the completion of $z$, the first of them, is $A_z=\{g_4,g_3\}$, $A_x=\{g_1,g_2\}$, $A_o=\{g_0\}$.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=stealth, ag/.style={draw, rounded corners, minimum width=15mm, minimum height=8mm, align=center,
-    font=\small}, lab/.style={font=\footnotesize, inner sep=2pt}]
-  \node[font=\small] at (1.6,2.0) {(a) after the draft};
-  \node[ag] (o) at (0,0) {$o$\\$\{g_1\}$};
-  \node[ag] (z) at (3.4,1.0) {$z$\\$\{g_4\}$};
-  \node[ag] (x) at (3.4,-1.0) {$x$\\$\{g_0\}$};
-  \draw[->, thick] (o) -- node[lab, above, sloped] {$g_4$} (z);
-  \draw[->, thick] (o.east) to[bend left=12] node[lab, above, sloped] {$g_0$} (x.north west);
-  \draw[->, thick, dashed] (x.west) to[bend left=28] node[lab, below, sloped] {$g_2$} (o.south);
-  \node[font=\small] at (1.6,-2.1) {pool $\{g_2,g_3\}$};
-  \begin{scope}[xshift=6.4cm]
-    \node[font=\small] at (1.6,2.0) {(b) after the rotation};
-    \node[ag] (o2) at (0,0) {$o$\\$\{g_0\}$};
-    \node[ag] (z2) at (3.4,1.0) {$z$\\$\{g_4\}$};
-    \node[ag] (x2) at (3.4,-1.0) {$x$\\$\{g_1,g_2\}$};
-    \node[font=\small] at (1.6,-2.1) {pool $\{g_3\}$};
-  \end{scope}
-\end{tikzpicture}
-\caption{The example of Appendix~\ref{app:example}. Solid edges are envy edges, labeled with the good that the tail
-prefers. The dashed edge is a pair edge, labeled with its pool good. In (a), $o$ is the only source and
-$H_o=\{g_2\}$, so $o$ cannot absorb the pool. Rotating the exchange cycle $x\to o\to x$ gives (b), which has no
-edges. Both $z$ and $o$ are then sources, with $H_z=H_o=\emptyset$, and the completion of $z$, the first of them,
-gives $g_3$ to $z$.}
-\label{fig:example}
-\end{figure}
-
-\section{Lean Theorems}\label{app:lean}
-
-The Lean theorems of~\cite{Repo} that cover the results of this paper.
-\begin{center}\small
-\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
-\toprule
-Result & Lean theorem \\
-\midrule
-Lemma~\ref{lem:peel}, Lemma~\ref{lem:draft}, Lemma~\ref{lem:stay} & \texttt{peeling}, \texttt{draft\_valid}, \texttt{monotonicity} \\
-Theorem~\ref{thm:sound} & \texttt{completion\_efx0} \\
-Lemma~\ref{lem:chain}, Lemma~\ref{lem:ring} & \texttt{augmentingPath}, \texttt{rotation} \\
-Theorem~\ref{thm:improve} & \texttt{improvement} \\
-Theorem~\ref{thm:main} & \texttt{main}, \texttt{running\_time} \\
-Theorem~\ref{thm:main}, real values & \texttt{main\_ordered}, \texttt{running\_time\_ordered} \\
-the example of Appendix~\ref{app:example} & \texttt{example\_output} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\input{peter-appendix-example}
+\input{evan-appendix-lean}
 
 \end{document}

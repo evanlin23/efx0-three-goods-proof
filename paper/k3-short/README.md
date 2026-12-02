@@ -51,4 +51,9 @@ The case of four goods per agent appears only as an open problem.
   paper's names; `lean/README.md` maps every result to its theorem. The Lean names in the table above are those of
   the archived formalization of `k3-simple` (`archive/lean-k3-simple/`).
 
+Sources: `main.tex` holds the preamble, the agreed notation and the split of the work, and inputs one file per
+part: `evan-intro.tex` (abstract, §1), `gerald-model.tex` (§2–§4), `peter-algorithm.tex` (§5–§6),
+`evan-closing.tex` (§7–§8, acknowledgments), `peter-appendix-example.tex` (Appendix A) and `evan-appendix-lean.tex`
+(Appendix B).
+
 Build: `pdflatex main && bibtex main && pdflatex main && pdflatex main` (TeX Live with `texlive-latex-extra`).

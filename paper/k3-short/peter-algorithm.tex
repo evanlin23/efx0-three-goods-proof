@@ -1,0 +1,103 @@
+% peter-algorithm.tex: Sections 5-6: exchanges (Lemma 4, Definition 5, Lemma 5, Theorem 3) and the algorithm with the running time (Theorem 1).
+% Owner: Peter. Included by main.tex; do not add \documentclass or packages here.
+
+\section{Exchanges}\label{sec:improve}
+
+If (NC) fails, an augmenting path gives $x$ its pair (Lemma~\ref{lem:chain}). Once (NC) holds, an exchange cycle
+along envy edges and pair edges raises the ranks (Theorem~\ref{thm:improve}).
+
+\begin{lemma}[augmenting path]\label{lem:chain}
+Let $Y$ be valid and $x$ an agent with $Y_x=\{a_x\}$ and $b_x,c_x\in P$. Let $j_0=x$, and while $j_t$ has an incoming
+envy edge, let $j_{t+1}$ be the first agent with an envy edge $j_{t+1}\to j_t$.
+\begin{itemize}
+\item If an agent repeats, the agents from its first occurrence on form a cycle of envy edges. Rotating it, so that
+  each agent of the cycle takes the good of the agent it points to, gives a valid partial allocation in which the
+  agents of the cycle have higher ranks and every other agent has the same rank.
+\item Otherwise the walk stops at a source $j_k$ ($k\ge0$). Let $x$ take $\{b_x,c_x\}$ and each $j_t$,
+  $1\le t\le k$, take the good of $j_{t-1}$, with the old good of $j_k$, if any, returned to the pool. This gives a
+  valid partial allocation in which $x,j_1,\dots,j_k$ have higher ranks and every other agent has the same rank.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Agent $x$ holds its top good, so it prefers nothing and has no outgoing edge. Hence $j_t\ne x$ for $t\ge1$.
+
+Suppose that $j_s=j_t$ with $s<t$ is the first repeat. Every step of the walk follows an envy edge, so
+$j_s\to j_{t-1}\to j_{t-2}\to\dots\to j_{s+1}\to j_s$ is a cycle of envy edges between distinct agents, of length at least two since nobody prefers its own good. After the
+rotation every agent of the cycle holds a good it prefers, so its rank rises. Let $g$ be preferred in $Y$, held alone
+by $j$. If $j$ is off the cycle, it keeps $g$. If $j$ is on the cycle, the agent of the cycle that points to $j$ now
+holds $g$ alone. Lemma~\ref{lem:stay} gives validity.
+
+Otherwise $x$ goes from rank $3$ to $4$, and each $j_t$ receives a good it prefers. A preferred good is neither $b_x$
+nor $c_x$, which are in the pool. If it is held by $j_t$, then $t<k$ (nobody prefers the good of the source $j_k$),
+and $j_{t+1}$ now holds it alone. Lemma~\ref{lem:stay} gives validity. \qed
+\end{proof}
+
+\begin{definition}[exchange cycles]
+An \emph{exchange cycle} is a cycle $w_0\to w_1\to\dots\to w_{k-1}\to w_0$ ($k\ge2$) of distinct agents outside $U$,
+each holding a single good $y_t$, in which every edge is an envy edge or a pair edge, and the labels of the pair edges
+are distinct. \emph{Rotating} it gives each $w_t$ the good $y_{t+1}$ (indices modulo $k$), together with the label
+$h_t$ if $w_t\to w_{t+1}$ is a pair edge.
+\end{definition}
+
+Without pair edges the condition on labels is empty, and rotating is the envy-cycle elimination
+of~\cite{LiptonMMS04}, as in the first case of Lemma~\ref{lem:chain}.
+
+\begin{lemma}[rotation]\label{lem:ring}
+Rotating an exchange cycle of a valid $Y$ gives a valid partial allocation in which every agent of the cycle has a
+higher rank and every other agent has the same rank.
+\end{lemma}
+
+\begin{proof}
+Along an envy edge, $w_t$ receives a good it prefers. Along a pair edge, it goes from its top good to its pair. The
+labels are distinct pool goods, so the result is a partial allocation. Let $g$ be preferred in $Y$, held alone by $j$.
+If $j$ is off the cycle, it keeps $g$. If $j=w_{t+1}$, then $j$ has an incoming envy edge, so it is not a source. The
+edge into it is therefore an envy edge (pair edges end at sources), and $w_t$ now holds $g$ alone.
+Lemma~\ref{lem:stay} gives validity. \qed
+\end{proof}
+
+\begin{theorem}[improvement]\label{thm:improve}
+Let $Y$ be valid and satisfy (NC). If $U\ne N$ and no source can absorb the pool, $Y$ has an exchange cycle.
+\end{theorem}
+
+\begin{proof}
+A source holding nothing has $H_o=\emptyset$ and could absorb. So every source $o$ holds a good and has
+$|H_o|\ge|S|$. List the sources as $o_1,\dots,o_s$. For $i=1,\dots,s$ in turn, choose a pair edge into $o_i$ whose
+label $q_i$ differs from $q_1,\dots,q_{i-1}$. One exists because $o_i$ has at least $s$ labels. Now every agent
+$j\notin U$ has an incoming edge from an agent outside $U$. A non-source has an incoming envy edge (take the first
+such edge). A source $o_i$ has the chosen pair edge, whose tail holds its top good. Following incoming edges backwards
+from any agent outside $U$ must repeat an agent, and this gives a cycle. Each of its agents holds a single good, and
+its pair-edge labels are distinct, so it is an exchange cycle. \qed
+\end{proof}
+
+\section{The Algorithm}\label{sec:algo}
+
+\noindent\emph{Algorithm.} Peel (Section~\ref{sec:peel}). If one agent remains, it takes the remaining goods.
+Otherwise run the draft of Lemma~\ref{lem:draft} in index order, and repeat the following.
+\begin{enumerate}
+\item If (NC) fails for some $x$, apply Lemma~\ref{lem:chain} to the first such $x$, rotating the envy cycle if it
+  meets one.
+\item Otherwise, if $U=N$ or some source can absorb the pool, output the completion (of the first such source) and
+  stop.
+\item Otherwise, rotate the exchange cycle of Theorem~\ref{thm:improve}.
+\end{enumerate}
+
+\begin{proof}[of Theorem~\ref{thm:main}]
+Peeling is correct by Lemma~\ref{lem:peel}, applied in each round to the agents and goods that remain. In the core case the draft is valid. Each
+exchange keeps validity and raises $\Phi$ by at least one (Lemmas~\ref{lem:chain} and~\ref{lem:ring}). Since
+$\Phi\le4n$, there are at most $4n$ exchanges. By Theorem~\ref{thm:improve}, step~3 always finds a cycle, so the loop
+ends in step~2, and Theorem~\ref{thm:sound} gives an \efxz{} allocation.
+
+For the running time, the input is the $n\times m$ table of values, so the relevant goods and rankings are found in
+$O(nm)$ time. Each agent values at most three goods, so once the goods that have left are marked, an agent's favorite
+remaining good and its peeling test take constant time, and the at most $n$ peeling rounds take $O(n^2)$ time in total. In the loop, each agent
+prefers at most three goods, so the envy graph has at most $3n$ edges. Each iteration records, in one pass over the
+agents and one over the goods, the holder of every good, which gives the pool, and the first agent that prefers each
+good, which gives the envy edges into every agent and the sources. Under (NC), $x$ gives a pair edge into $o$
+exactly when one of $b_x,c_x$ is $o$'s good and the other is in the pool, so each agent has at most one outgoing pair
+edge and all sets $H_o$ are found in one pass. Hence each iteration takes $O(n+m)$ time, and with at most $4n+1$
+iterations the total is $O(n(n+m))$. Every decision compares sums of at most two values of one agent. \qed
+\end{proof}
+
+
+Appendix~\ref{app:example} works through a small example.

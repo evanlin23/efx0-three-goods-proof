@@ -1,0 +1,76 @@
+% evan-intro.tex: Abstract and Section 1 (Introduction, Relevant goods, Overview). Write the Overview last, after Sections 5-6 are settled.
+% Owner: Evan. Included by main.tex; do not add \documentclass or packages here.
+
+\begin{abstract}
+Whether every instance with additive valuations has a complete EFX allocation is a well-known open problem in fair
+division. We study it by bounding the number of goods that each agent values. We show that if every agent positively
+values at most three goods, then a complete \efxz{} allocation exists and can be computed in $O(n(n+m))$ time for $n$
+agents and $m$ goods. \efxz{} is the version of EFX in which an envious agent may remove any good from the other
+bundle, including goods it values at zero. The algorithm maintains a partial allocation and rotates bundles along
+cycles of the envy graph until the unallocated goods can be given to agents that nobody envies. Whether complete
+\efxz{} allocations exist when every agent values at most four goods is open.
+\keywords{Fair division \and EFX \and Envy graph \and Indivisible goods}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A set $N$ of $n$ agents shares a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation
+$v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge0$. An allocation $A=(A_1,\dots,A_n)$ gives each agent $i$ a bundle
+$A_i\subseteq M$, and no good goes to two agents. It is \emph{complete} if every good is given out. Agent $i$
+\emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$, and $A$ is \emph{envy-free} (EF) if nobody envies anybody. A complete
+EF allocation need not exist, for instance with two agents and one good, so one asks that envy disappear once a good
+is removed from the envied bundle. If removing \emph{some} good is enough, the allocation is EF1. Complete EF1
+allocations always exist, and both round robin~\cite{Caragiannis19} and envy-cycle elimination~\cite{LiptonMMS04}
+find one. If removing \emph{any}
+good is enough, the allocation is EFX. Caragiannis et al.~\cite{Caragiannis19}, who introduced EFX, ask this only for
+goods that the envious agent values positively. Plaut and Roughgarden~\cite{PlautR20} ask it for all goods. This
+stronger version is called \efxz{}~\cite{KyropoulouSV20}, and it is the one we prove. An allocation is \emph{\efxz{}}
+if
+\[
+  v_i(A_i)\ \ge\ v_i(A_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in A_j.
+\]
+Many existence results, such as those of~\cite{PlautR20,ChaudhuryGM20}, are stated for \efxz{} and call it EFX. The
+two versions agree when all values are positive.
+
+Whether complete EFX allocations always exist is one of the main open problems of discrete fair
+division~\cite{AmanatidisBFV22}. They are known to exist for two agents~\cite{PlautR20}, three
+agents~\cite{ChaudhuryGM20}, three types of agents~\cite{HVGNV25}, at most $n+3$ goods~\cite{Mahara21}, and four
+agents with at most nine goods~\cite{AlkassarFM26}.
+
+\paragraph{Relevant goods.} Let $R_i=\{g\in M\st v_i(g)>0\}$ be the set of goods that agent $i$ values, which we call
+its \emph{relevant} goods, and let $k=\max_i|R_i|$.
+
+Every instance has $k\le m$, so a proof of existence for every value of $k$ would settle the general problem. Bounding
+$k$ is dual to the \emph{graph} setting, which bounds the number of agents that value each good. There, \efxz{}
+allocations exist when each good is valued by at most two agents~\cite{ChristodoulouFKS23,AfshinmehrAMMS26}.
+
+The case $k\le2$ is easy. Let the agents leave one at a time, each with its favorite remaining good, and let the last
+agent take all goods that remain. An agent that values at most two goods values everything left after its turn at
+most as much as its own good, so the result is \efxz{} (Lemma~\ref{lem:peel}).
+
+With three relevant goods, a single bundle can contain two goods of an agent that holds the third. Suppose an agent
+values $a$, $b$, $c$ at $4$, $3$, $2$ and holds $a$. If $b$ and $c$ end up in one bundle with a third good, then
+removing the third good leaves $b$ and $c$, worth $5>4$. If the third good is worth $0$ to the agent, this bundle
+violates \efxz{} but not EFX. Such goods are common, since an agent that values only a few goods values most goods at
+$0$.
+For this reason, a result for EFX with at most four relevant goods per agent, stated in an extended
+abstract~\cite{ViswanathanM24}, does not imply ours. Several existence proofs~\cite{ChaudhuryGM20,Mahara21,HVGNV25} first reduce to instances in which all
+values are positive, a step that does not preserve $k$.
+
+\begin{theorem}\label{thm:main}
+If every agent positively values at most three goods, then a complete \efxz{} allocation exists, and one can be
+computed in $O(n(n+m))$ time.
+\end{theorem}
+
+\paragraph{Overview.} In Section~\ref{sec:peel}, agents that are easy to satisfy leave one at a time with at most
+one good each. Every remaining agent $i$ values exactly three goods $a_i\succ_i b_i\succ_i c_i$, and $a_i$ alone is
+worth less than $b_i$ and $c_i$ together. Section~\ref{sec:states} introduces partial allocations, in which each agent
+holds nothing, one of its three goods, or its pair $\{b_i,c_i\}$, and the goods that nobody holds form a pool. The
+algorithm ends by giving the pool to agents that nobody envies, the sources of the envy graph
+(Section~\ref{sec:finish}). This is safe unless some agent $x$ holds its top good $a_x$ and would find both $b_x$ and
+$c_x$ in the bundle that receives the pool. Section~\ref{sec:improve} shows how to improve the allocation in that
+case. If $b_x$ and $c_x$ are both in the pool, an augmenting path in the envy graph gives $x$ its pair
+(Lemma~\ref{lem:chain}). Otherwise, if not every agent holds its pair and no source can absorb the pool, there is an
+exchange cycle in the envy graph extended by one more kind of edge (Theorem~\ref{thm:improve}). Shifting goods along the path or the cycle raises the
+rank of every agent on it. Section~\ref{sec:algo} states the algorithm and bounds the number of such steps by $4n$, and
+Section~\ref{sec:concl} describes the Lean formalization.
