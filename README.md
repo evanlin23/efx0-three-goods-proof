@@ -86,3 +86,9 @@ otherwise kept as they were there, so the paper's references to files resolve he
 formalization and the paper were developed with the assistance of AI coding agents (Claude Code).
 
 `lean/EFX/Model.lean` is copied from [evanlin23/mrd-efx](https://github.com/evanlin23/mrd-efx) (see `NOTICE`).
+
+## License and citation
+
+The Lean formalization, code, data and notes are licensed under Apache-2.0 (see `LICENSE` and `NOTICE`). The paper in
+`paper/` is not covered by that license; all rights to it are reserved. Citation metadata for the formalization and
+code is in `CITATION.cff`.
