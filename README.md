@@ -1,5 +1,8 @@
 # Strong EFX (EFX₀) allocations with at most three relevant goods per agent
 
+[![verify](https://github.com/evanlin23/efx0-three-goods-proof/actions/workflows/verify.yml/badge.svg)](https://github.com/evanlin23/efx0-three-goods-proof/actions/workflows/verify.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 **Theorem.** Every instance with nonnegative additive valuations in which each agent positively values at most three
 goods has a complete EFX₀ allocation, in which all bundles but at most one have at most two goods. Algorithm
 *Draft and Exchange* (DE) computes one in O(n(n + m)) steps of a unit-cost random-access machine, with at most n

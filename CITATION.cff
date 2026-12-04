@@ -6,6 +6,8 @@ authors:
     given-names: Evan
     affiliation: "University of Illinois Urbana-Champaign"
 type: software
+version: 1.0.0
+date-released: 2026-12-04
 license: Apache-2.0
 repository-code: "https://github.com/evanlin23/efx0-three-goods-proof"
 keywords:
