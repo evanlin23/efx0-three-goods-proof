@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization or code, please cite it using these metadata."
-title: "EFX₀ allocations with at most three relevant goods per agent: Lean 4 formalization and code"
+title: "Strong EFX (EFX₀) allocations with at most three relevant goods per agent: Lean 4 formalization and code"
 authors:
   - family-names: Lin
     given-names: Evan

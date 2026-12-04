@@ -1,11 +1,11 @@
-# EFX₀ allocations with at most three relevant goods per agent
+# Strong EFX (EFX₀) allocations with at most three relevant goods per agent
 
 **Theorem.** Every instance with nonnegative additive valuations in which each agent positively values at most three
 goods has a complete EFX₀ allocation, in which all bundles but at most one have at most two goods. Algorithm
 *Draft and Exchange* (DE) computes one in O(n(n + m)) steps of a unit-cost random-access machine, with at most n
 peeling rounds and at most 4n trades.
 
-EFX₀ is envy-freeness up to any good in its all-goods form: v_i(X_i) ≥ v_i(X_j ∖ {h}) for all agents i ≠ j and
+EFX₀, also called strong EFX, is envy-freeness up to any good in its all-goods form: v_i(X_i) ≥ v_i(X_j ∖ {h}) for all agents i ≠ j and
 every good h ∈ X_j, including goods that i values at 0.
 
 ## Contents
