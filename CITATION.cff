@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this formalization or code, please cite it using these metadata."
+title: "EFX₀ allocations with at most three relevant goods per agent: Lean 4 formalization and code"
+authors:
+  - family-names: Lin
+    given-names: Evan
+    affiliation: "University of Illinois Urbana-Champaign"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/evanlin23/efx0-three-goods-proof"
+keywords:
+  - fair division
+  - EFX
+  - Lean 4
+  - formal verification
