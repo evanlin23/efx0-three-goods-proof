@@ -3,11 +3,11 @@
 
 \section{Introduction}\label{sec:intro}
 
-We study how to divide a set $M$ of $m$ indivisible goods among a set $N$ of $n$ agents. Each agent $i$ gives each good $g$ a value $v_i(g)\ge0$, and values a bundle of goods by the sum of their values, $v_i(S)=\sum_{g\in S}v_i(g)$. Such valuations are called \emph{additive}.
+We study how to divide a set $M$ of $m$ indivisible goods among a set $N$ of $n$ agents. Each agent $i$ gives each good $g$ a value $v_i(g)\ge0$, and values a bundle of goods by the sum of their values, $v_i(X)=\sum_{g\in X}v_i(g)$. Such valuations are called \emph{additive}.
 
 An \emph{allocation} $A=(A_1,\dots,A_n)$ gives each agent $i$ a bundle $A_i\subseteq M$, and no good goes to two agents. The allocation is \emph{complete} if every good is distributed.
 
-Agent $i$ \emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$. A complete allocation without envy does not necessarily exist, for example with two agents and one good. So we instead ask whether the envy disappears once a single good is removed from the envied bundle. An allocation is \emph{\efxz{}} if
+Agent $i$ \emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$. A complete allocation without envy does not necessarily exist, for example when two agents value a single good. So we instead ask whether the envy disappears once a single good is removed from the envied bundle. An allocation is \emph{\efxz{}} if
 \[
   v_i(A_i)\ \ge\ v_i(A_j\setminus\{h\})\qquad\text{for all agents } i\ne j \text{ and all goods } h\in A_j.
 \]
@@ -24,4 +24,4 @@ When $k\le2$, the agents can leave one at a time, each with its favorite remaini
 If every agent positively values at most three goods, then a complete \efxz{} allocation exists, and one can be computed in $O(n(n+m))$ time.
 \end{theorem}
 
-\paragraph{Overview.} Section~\ref{sec:peel} shows that agents that are easy to satisfy can leave first, which reduces any instance to one where every remaining agent values exactly three goods. We then work with partial allocations (Section~\ref{sec:states}), in which each agent holds nothing, one of its three goods, or its two lesser goods, and the goods that nobody holds form a pool. Section~\ref{sec:finish} gives conditions under which the pool can be given to agents that nobody envies, and Section~\ref{sec:improve} shows how to improve the allocation when they fail, using an augmenting path (Lemma~\ref{lem:chain}) or an exchange cycle (Theorem~\ref{thm:improve}). The full algorithm, which makes at most $4n$ improvements, is in Section~\ref{sec:algo}, with an example in Appendix~\ref{app:example}, and Section~\ref{sec:concl} describes the Lean formalization.
+\paragraph{Overview.} Section~\ref{sec:peel} shows that agents that are easy to satisfy can leave first, which reduces any instance to one where every remaining agent values exactly three goods. We then work with partial allocations (Section~\ref{sec:states}), in which each agent holds nothing, one of its three goods, or its two lesser goods, and the goods that nobody holds form a pool. Section~\ref{sec:finish} gives conditions under which the pool can be given to agents that nobody envies, and Section~\ref{sec:improve} shows how to improve the allocation when they fail, using an augmenting path (Lemma~\ref{lem:chain}) or an exchange cycle (Theorem~\ref{thm:improve}). The full algorithm, which makes at most $4n$ exchanges, is in Section~\ref{sec:algo}, with an example in Appendix~\ref{app:example}, and Section~\ref{sec:concl} describes the Lean formalization.

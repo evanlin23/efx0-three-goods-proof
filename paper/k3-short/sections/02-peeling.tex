@@ -6,14 +6,14 @@
 Goods and agents are numbered, and ties are broken by these numbers.
 
 \begin{lemma}[peeling]\label{lem:peel}
-In any instance with agents $N$ and goods $M$, let $i\in N$ and $B\subseteq M$ with $|B|\le1$ and $v_i(B)\ge v_i(M\setminus B)$. If the instance with agents $N\setminus\{i\}$ and goods $M\setminus B$ has an \efxz{} allocation $Z$, then $Z$ together with $A_i=B$ is \efxz{}.
+In any instance with agents $N$ and goods $M$, let $i\in N$ and $B\subseteq M$ with $|B|\le1$ and $v_i(B)\ge v_i(M\setminus B)$. If the instance with agents $N\setminus\{i\}$ and goods $M\setminus B$ has a complete \efxz{} allocation $Z$, then $Z$ together with $A_i=B$ is a complete \efxz{} allocation.
 \end{lemma}
 
 \begin{proof}
 Agent $i$ values every bundle $Z_j$ at most $v_i(M\setminus B)\le v_i(B)$, so it does not envy anybody. For any other agent, removing the at most one good of $B$ leaves nothing, and the bundles of $Z$ are \efxz{} among themselves by assumption. \qed
 \end{proof}
 
-We \emph{peel} while at least two agents remain. Let $G$ be the set of remaining goods. If some remaining agent $i$ values no good of $G$, it leaves with $B=\emptyset$. If its favorite good $p\in G$ satisfies $v_i(G\setminus\{p\})\le v_i(p)$, then it leaves with $B=\{p\}$. When only one agent remains, it takes all of $G$. An agent that values at most two goods of $G$ can always be peeled, and this settles the case $k\le2$. If no agent can be peeled, then every remaining agent $i$ has $v_i(p)>0$ and $v_i(G\setminus\{p\})>v_i(p)$, so $G\setminus\{p\}$ contains at least two goods that $i$ values. Hence $i$ values exactly three remaining goods $a_i,b_i,c_i$, with
+We \emph{peel} while at least two agents remain. Let $G$ be the set of remaining goods. If some remaining agent $i$ values no good of $G$, it leaves with $B=\emptyset$. If some remaining agent $i$ has a favorite good $p\in G$ with $v_i(G\setminus\{p\})\le v_i(p)$, it leaves with $B=\{p\}$. When only one agent remains, it takes all of $G$. An agent that values at most two goods of $G$ can always be peeled, and this settles the case $k\le2$. If no agent can be peeled, then every remaining agent $i$ has $v_i(p)>0$ and $v_i(G\setminus\{p\})>v_i(p)$, so $G\setminus\{p\}$ contains at least two goods that $i$ values. Hence $i$ values exactly three remaining goods $a_i,b_i,c_i$, with
 \[
   v_i(a_i)\ \ge\ v_i(b_i)\ \ge\ v_i(c_i)\ >\ 0\qquad\text{and}\qquad v_i(a_i)\ <\ v_i(b_i)+v_i(c_i).
 \]

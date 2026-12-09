@@ -3,7 +3,7 @@
 
 \section{Giving Out the Pool}\label{sec:finish}
 
-Giving the pool of goods to a source $o$ can fail only if some agent $x$ holds its top good $a_x$ while $o$'s bundle contains $b_x$ and $c_x$ together with a third good. Since $o$ holds at most one good, we have two cases. Either $b_x$ and $c_x$ are both in the pool, or one of them is $o$'s good and the other is in the pool. The first case is ruled out by the following condition.
+When $Y$ is valid, giving the pool to a source $o$ can fail only if some agent $x$ holds its top good $a_x$ while $o$'s bundle contains $b_x$ and $c_x$ together with a third good. Since $o$ holds at most one good, we have two cases. Either $b_x$ and $c_x$ are both in the pool, or one of them is $o$'s good and the other is in the pool. The first case is ruled out by the following condition.
 
 \smallskip\noindent\textbf{(NC)} No agent $x$ with $Y_x=\{a_x\}$ has $b_x,c_x\in P$.\smallskip
 
@@ -16,7 +16,7 @@ Let $o$ be a source holding a single good $y_o$. An agent $x$ with $Y_x=\{a_x\}$
 So $x$ would trade its top good for $o$'s good plus the pool good $h$. Pair edges end at sources by definition. Figure~\ref{fig:example} in Appendix~\ref{app:example} shows one.
 
 \begin{definition}[absorbing the pool]
-For a source $o$, let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing). Source $o$ \emph{can absorb} the pool if $|H_o|\le|S|-1$. Its \emph{completion} gives the goods of $H_o$ to distinct sources other than $o$, one each, and the rest of the pool to $o$. Everyone else keeps its holding.
+For a source $o$, let $H_o$ be the set of labels of pair edges into $o$ ($H_o=\emptyset$ if $o$ holds nothing). Source $o$ \emph{can absorb} the pool if $|H_o|\le|S|-1$. Its \emph{completion} adds the goods of $H_o$ to the holdings of distinct sources other than $o$, one each, and the rest of the pool to the holding of $o$. All other holdings are unchanged.
 \end{definition}
 
 The goods of $H_o$ are the pool goods that $o$ must not receive, and the other $|S|-1$ sources can take one each.
