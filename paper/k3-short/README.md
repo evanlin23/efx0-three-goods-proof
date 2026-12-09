@@ -1,6 +1,6 @@
 # Short paper: EFX₀ when every agent values at most three goods
 
-`main.tex` → `main.pdf` (9 pages with references, no appendices) is the short version of `../k3-simple/main.pdf`. It
+`main.tex` → `main.pdf` (10 pages: the body and acknowledgments on 8, then the references and Appendices A–B) is the short version of `../k3-simple/main.pdf`. It
 proves the same theorem with the same algorithm. Three things changed:
 
 - It uses the standard vocabulary of the EFX literature in place of the paper's own: partial allocation, **pool**,
