@@ -11,6 +11,9 @@ peeling rounds and at most 4n trades.
 EFX₀, also called strong EFX, is envy-freeness up to any good in its all-goods form: v_i(X_i) ≥ v_i(X_j ∖ {h}) for all agents i ≠ j and
 every good h ∈ X_j, including goods that i values at 0.
 
+The paper lists the case of at most four relevant goods per agent as open. That case was settled later, in
+[evanlin23/efx0-four-goods-proof](https://github.com/evanlin23/efx0-four-goods-proof), which proves that strong EFX allocations exist there too.
+
 ## Contents
 
 | Path | What |
